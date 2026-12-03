@@ -4,9 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta name="description" content="Kemélo vous accompagne pour vos démarches d'assermentation à Québec : service en ligne par visioconférence et service mobile. Des tarifs clairs et un accompagnement professionnel.">
-
   <meta name="theme-color" content="#00295D">
 
   <title>Kemélo | Services d'assermentation à Québec</title>
@@ -14,16 +12,78 @@
   <link rel="canonical" href="https://kemelo.ca/">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/script.js"></script>
+
+  <style>
+    /* LOGO COMPLET DANS LA SECTION PRINCIPALE */
+
+    .hero-logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 450px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .hero-logo-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .hero-logo-image {
+      display: block;
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0, 41, 93, 0.10));
+    }
+
+    .hero-logo-name {
+      margin: 0;
+      color: #00295D;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: bold;
+      letter-spacing: -2px;
+    }
+
+    .hero-logo .art-caption {
+      margin-top: 28px;
+      color: #00295D;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .hero-logo {
+        min-height: auto;
+        padding: 30px 10px;
+      }
+
+      .hero-logo-image {
+        max-width: 260px;
+      }
+
+      .hero-logo-name {
+        font-size: 42px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header class="site-header">
-
   <a class="brand" href="index.html" aria-label="Kemélo, accueil">
-    <img src="assets/logo-kemelo.png"
-         alt="Logo Kemélo"
-         style="width:48px;height:48px;object-fit:contain;display:block;flex-shrink:0;">
+    <span class="brand-mark">K</span>
     <span>Kemélo</span>
   </a>
 
@@ -39,18 +99,21 @@
   </nav>
 
   <a class="button button-small" href="#reserver">Prendre rendez-vous</a>
-
 </header>
 
 <main>
 
+  <!-- SECTION PRINCIPALE -->
   <section class="hero">
 
     <div class="hero-content">
 
       <p class="eyebrow">Services d'assermentation</p>
 
-      <h1>Simples. Accessibles. <span>En toute confiance.</span></h1>
+      <h1>
+        Simples. Accessibles.
+        <span>En toute confiance.</span>
+      </h1>
 
       <p class="hero-lead">
         Un service professionnel et humain pour faire assermenter vos documents,
@@ -58,8 +121,13 @@
       </p>
 
       <div class="hero-actions">
-        <a class="button" href="#reserver">Choisir mon service <span aria-hidden="true">→</span></a>
-        <a class="button button-outline" href="tarification.html">Consulter les tarifs</a>
+        <a class="button" href="#reserver">
+          Choisir mon service <span aria-hidden="true">→</span>
+        </a>
+
+        <a class="button button-outline" href="tarification.html">
+          Consulter les tarifs
+        </a>
       </div>
 
       <div class="trust-points">
@@ -70,34 +138,46 @@
 
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-orbit orbit-one"></div>
-      <div class="art-orbit orbit-two"></div>
-      <div class="art-document">
-        <span class="document-seal">K</span>
-        <span class="document-line"></span>
-        <span class="document-line short"></span>
-        <span class="document-line"></span>
-        <span class="document-signature"></span>
+    <!-- LOGO COMPLET KEMÉLO -->
+    <div class="hero-art hero-logo">
+
+      <div class="hero-logo-lockup">
+
+        <img
+          src="assets/logo-kemelo.png"
+          alt="Logo plume bleu et or de Kemélo"
+          class="hero-logo-image"
+        >
+
+        <p class="hero-logo-name">Kemélo</p>
+
       </div>
-      <div class="art-feather">❧</div>
-      <div class="art-caption">La confiance, jusque dans vos documents.</div>
+
+      <p class="art-caption">
+        La confiance, jusque dans vos documents.
+      </p>
+
     </div>
 
   </section>
 
+  <!-- BANDEAU TARIFS -->
   <section class="price-ribbon section-wrap">
+
     <div>
       <span class="ribbon-icon">◇</span>
       <strong>Des tarifs clairs et accessibles</strong>
     </div>
+
     <p>
       Assermentation : <b>5 $ par serment</b> ·
       Service en ligne dès <b>10 $</b> ·
       Service mobile dès <b>5 $</b> + déplacement
     </p>
+
   </section>
 
+  <!-- SERVICES -->
   <section class="section section-wrap" id="services">
 
     <div class="section-heading">
@@ -112,9 +192,11 @@
     <div class="service-grid">
 
       <article class="service-card">
+
         <div class="service-icon">⌘</div>
         <p class="eyebrow">À distance</p>
         <h3>Assermentation en ligne</h3>
+
         <p>
           Faites assermenter vos documents par visioconférence,
           sans avoir à vous déplacer.
@@ -126,17 +208,25 @@
           <li>Accès au dossier pendant 30 ou 365 jours</li>
         </ul>
 
-        <p class="starting-price">À partir de <strong>10 $</strong></p>
+        <p class="starting-price">
+          À partir de <strong>10 $</strong>
+        </p>
 
-        <a class="button" href="https://form.jotform.com/263166836164261" target="_blank" rel="noopener">
+        <a class="button"
+           href="https://form.jotform.com/263166836164261"
+           target="_blank"
+           rel="noopener">
           Commencer ma demande <span>→</span>
         </a>
+
       </article>
 
       <article class="service-card service-card-featured">
+
         <div class="service-icon">⌖</div>
         <p class="eyebrow">À l'endroit de votre choix</p>
         <h3>Service mobile</h3>
+
         <p>
           Profitez d'un service flexible avec déplacement à votre adresse,
           selon le territoire desservi.
@@ -152,20 +242,27 @@
           À partir de <strong>5 $</strong> par serment, plus déplacement
         </p>
 
-        <a class="button" href="https://form.jotform.com/263153639035255" target="_blank" rel="noopener">
+        <a class="button"
+           href="https://form.jotform.com/263153639035255"
+           target="_blank"
+           rel="noopener">
           Demander un service mobile <span>→</span>
         </a>
+
       </article>
 
     </div>
   </section>
 
+  <!-- URGENCE -->
   <section class="urgent-band">
+
     <div class="urgent-inner">
 
       <div>
         <p class="eyebrow">Besoin rapide?</p>
         <h2>Traitement en urgence</h2>
+
         <p>
           Un supplément de 20 $ s'applique aux demandes de traitement en urgence.
           Une demande dans les trois prochaines heures n'est pas une garantie
@@ -173,19 +270,25 @@
         </p>
       </div>
 
-      <div class="urgent-price">+20 <small>$</small></div>
+      <div class="urgent-price">
+        +20 <small>$</small>
+      </div>
 
     </div>
+
   </section>
 
+  <!-- RÉSERVATION -->
   <section class="section section-wrap" id="reserver">
 
     <div class="section-heading">
       <p class="eyebrow">Commencer simplement</p>
       <h2>Votre demande en quelques étapes</h2>
+
       <p>
-        Le formulaire Jotform est la première étape. Il recueille
-        les renseignements nécessaires et vous dirige ensuite vers la réservation.
+        Le formulaire Jotform est la première étape.
+        Il recueille les renseignements nécessaires et vous dirige
+        ensuite vers la réservation.
       </p>
     </div>
 
@@ -218,20 +321,30 @@
     </div>
 
     <div class="dual-cta">
-      <a class="button" href="https://form.jotform.com/263166836164261" target="_blank" rel="noopener">
+
+      <a class="button"
+         href="https://form.jotform.com/263166836164261"
+         target="_blank"
+         rel="noopener">
         Formulaire en ligne
       </a>
 
-      <a class="button button-outline" href="https://form.jotform.com/263153639035255" target="_blank" rel="noopener">
+      <a class="button button-outline"
+         href="https://form.jotform.com/263153639035255"
+         target="_blank"
+         rel="noopener">
         Formulaire service mobile
       </a>
+
     </div>
 
   </section>
 
+  <!-- À PROPOS -->
   <section class="about-section">
 
     <div class="about-copy">
+
       <p class="eyebrow">À propos de Kemélo</p>
 
       <h2>Un service professionnel, humain et accessible</h2>
@@ -251,21 +364,27 @@
       </p>
 
       <p class="about-emphasis">
-        Kemélo, c'est une entreprise à dimension humaine, portée par
-        l'engagement personnel à vous accompagner dans vos démarches d'assermentation.
+        Kemélo, c'est une entreprise à dimension humaine,
+        portée par l'engagement personnel à vous accompagner
+        dans vos démarches d'assermentation.
       </p>
+
     </div>
 
     <div class="about-visual" aria-label="Portrait à ajouter">
+
       <div class="portrait-placeholder">
         <span>Votre portrait professionnel</span>
         <small>Remplacer cette zone par la photo originale</small>
       </div>
+
       <span class="portrait-accent"></span>
+
     </div>
 
   </section>
 
+  <!-- QUESTIONS FRÉQUENTES -->
   <section class="section section-wrap faq-section" id="faq">
 
     <div class="section-heading">
@@ -279,8 +398,8 @@
         <summary>Comment prendre rendez-vous?</summary>
         <p>
           Commencez par le formulaire correspondant à votre service.
-          Une fois le formulaire rempli, vous pourrez poursuivre vers
-          l'étape de réservation.
+          Une fois le formulaire rempli, vous pourrez poursuivre
+          vers l'étape de réservation.
         </p>
       </details>
 
@@ -288,18 +407,18 @@
         <summary>Quels sont les modes de paiement?</summary>
         <p>
           Le paiement est effectué après le rendez-vous, sur réception
-          de la facture. Les modes de paiement indiqués sont le virement
-          Interac et la carte de crédit.
+          de la facture. Les modes de paiement indiqués sont
+          le virement Interac et la carte de crédit.
         </p>
       </details>
 
       <details>
         <summary>Où le service mobile est-il offert?</summary>
         <p>
-          Le service mobile est offert dans l'agglomération de Québec et de Lévis.
-          Les frais de déplacement sont calculés à 0,73 $ par kilomètre,
-          selon le trajet aller-retour depuis le quartier Sainte-Foy.
-          Une soumission doit être acceptée avant le rendez-vous.
+          Le service mobile est offert dans l'agglomération de Québec
+          et de Lévis. Les frais de déplacement sont calculés à 0,73 $
+          par kilomètre, selon le trajet aller-retour depuis le quartier
+          Sainte-Foy. Une soumission doit être acceptée avant le rendez-vous.
         </p>
       </details>
 
@@ -333,12 +452,11 @@
 
 </main>
 
+<!-- PIED DE PAGE -->
 <footer class="site-footer">
 
-  <a class="brand brand-footer" href="index.html" aria-label="Kemélo, accueil">
-    <img src="assets/logo-kemelo.png"
-         alt="Logo Kemélo"
-         style="width:48px;height:48px;object-fit:contain;display:block;flex-shrink:0;">
+  <a class="brand brand-footer" href="index.html">
+    <span class="brand-mark">K</span>
     <span>Kemélo</span>
   </a>
 
