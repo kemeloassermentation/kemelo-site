@@ -1,17 +1,318 @@
 <!doctype html>
-<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Consultez les tarifs de Kemélo pour l'assermentation à distance et le service mobile à Québec et Lévis."><title>Tarification | Kemélo</title><link rel="canonical" href="https://kemelo.ca/tarification"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/script.js"></script></head>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consultez les tarifs de Kemélo pour l'assermentation en ligne et le service mobile à Québec et Lévis.">
+  <meta name="theme-color" content="#00295D">
+  <title>Tarification | Kemélo</title>
+  <link rel="canonical" href="https://kemelo.ca/tarification">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/script.js"></script>
+
+  <style>
+    /* Styles propres à la page Tarification */
+    .tariff-page {
+      --tariff-navy: #00295D;
+      --tariff-gold: #DC9F01;
+      --tariff-ivory: #F7F6F2;
+      background: var(--tariff-ivory);
+      padding-bottom: 76px;
+    }
+    .tariff-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(64px, 8vw, 104px) 24px 82px;
+      color: #fff;
+      text-align: center;
+      background: var(--tariff-navy);
+    }
+    .tariff-hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -120px;
+      bottom: -230px;
+      border: 1px solid rgba(220,159,1,.42);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(220,159,1,.06), 0 0 0 58px rgba(220,159,1,.04);
+      pointer-events: none;
+    }
+    .tariff-hero-inner { position: relative; z-index: 1; max-width: 850px; margin: 0 auto; }
+    .tariff-hero .eyebrow { color: #F2C75E; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .tariff-hero h1 { max-width: 800px; margin: 14px auto 18px; color: #fff; font-size: clamp(2.25rem, 5vw, 3.7rem); line-height: 1.08; }
+    .tariff-hero p:not(.eyebrow) { max-width: 700px; margin: 0 auto; color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.7; }
+    .tariff-intro { max-width: 1120px; margin: -30px auto 54px; padding: 0 22px; position: relative; z-index: 2; }
+    .tariff-legal {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 23px 28px;
+      background: #fff;
+      border: 1px solid rgba(0,41,93,.1);
+      border-left: 5px solid var(--tariff-gold);
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,25,60,.08);
+    }
+    .tariff-legal-price { color: var(--tariff-navy); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; white-space: nowrap; line-height: 1; }
+    .tariff-legal p { margin: 0; color: #536071; line-height: 1.65; }
+    .tariff-legal strong { color: var(--tariff-navy); }
+    .tariff-content { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .tariff-section-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+    .tariff-section-heading .eyebrow { color: #9A6B00; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .tariff-section-heading h2 { margin: 8px 0 12px; color: var(--tariff-navy); font-size: clamp(1.8rem, 4vw, 2.45rem); }
+    .tariff-section-heading p { margin: 0; color: #647080; line-height: 1.65; }
+    .tariff-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: stretch; }
+    .tariff-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(24px, 3vw, 36px);
+      background: #fff;
+      border: 1px solid rgba(0,41,93,.12);
+      border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0,25,60,.07);
+    }
+    .tariff-card.featured { border: 2px solid var(--tariff-gold); box-shadow: 0 16px 42px rgba(0,41,93,.12); }
+    .tariff-card-top { padding-bottom: 22px; border-bottom: 1px solid #e9edf2; }
+    .tariff-tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #8A6200; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .tariff-tag::before { content: ""; width: 8px; height: 8px; background: var(--tariff-gold); border-radius: 50%; }
+    .tariff-card h2 { margin: 0 0 9px; color: var(--tariff-navy); font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; }
+    .tariff-card-subtitle { margin: 0; color: #697586; line-height: 1.55; }
+    .tariff-items { display: grid; gap: 0; padding: 6px 0 10px; }
+    .tariff-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; padding: 20px 0; border-bottom: 1px solid #edf0f4; }
+    .tariff-item:last-child { border-bottom: 0; }
+    .tariff-item h3 { margin: 0 0 6px; color: var(--tariff-navy); font-size: 1rem; line-height: 1.35; }
+    .tariff-item p { margin: 0; color: #657183; font-size: .93rem; line-height: 1.6; }
+    .tariff-price { color: var(--tariff-navy); font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 800; white-space: nowrap; text-align: right; }
+    .tariff-footnote { margin: auto 0 22px; padding: 14px 16px; color: #5d6877; background: #f4f6f9; border-radius: 10px; font-size: .88rem; line-height: 1.55; }
+    .tariff-card .button { align-self: flex-start; margin-top: 2px; text-align: center; }
+    .tariff-urgent {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 24px;
+      align-items: center;
+      margin: 42px 0 26px;
+      padding: clamp(24px, 4vw, 36px);
+      color: #fff;
+      background: var(--tariff-navy);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .tariff-urgent::after { content: ""; position: absolute; width: 210px; height: 210px; right: 70px; top: -150px; border: 1px solid rgba(220,159,1,.45); border-radius: 50%; box-shadow: 0 0 0 24px rgba(220,159,1,.06); }
+    .tariff-urgent-copy { position: relative; z-index: 1; }
+    .tariff-urgent .eyebrow { margin: 0 0 8px; color: #F2C75E; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .tariff-urgent h2 { margin: 0 0 8px; color: #fff; font-size: clamp(1.45rem, 3vw, 1.9rem); }
+    .tariff-urgent p:last-child { max-width: 720px; margin: 0; color: rgba(255,255,255,.82); line-height: 1.65; }
+    .tariff-urgent-price { position: relative; z-index: 1; color: #F2C75E; font-size: clamp(2.7rem, 6vw, 4rem); font-weight: 850; white-space: nowrap; line-height: 1; }
+    .tariff-urgent-price small { font-size: .48em; }
+    .tariff-payment { padding: clamp(24px, 4vw, 36px); background: #fff; border: 1px solid rgba(0,41,93,.1); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,25,60,.05); }
+    .tariff-payment h2 { margin: 0 0 22px; color: var(--tariff-navy); font-size: 1.55rem; text-align: center; }
+    .tariff-payment-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .tariff-payment-option { padding: 20px; background: var(--tariff-ivory); border-radius: 12px; }
+    .tariff-payment-option h3 { margin: 0 0 7px; color: var(--tariff-navy); font-size: 1.05rem; }
+    .tariff-payment-option p { margin: 0; color: #657183; line-height: 1.6; font-size: .94rem; }
+    .tariff-bottom-note { margin: 24px auto 0; max-width: 800px; color: #6a7482; text-align: center; font-size: .9rem; line-height: 1.6; }
+    .tariff-page .site-footer .brand-logo { display: block; width: 180px; max-width: 100%; height: 60px; object-fit: contain; object-position: left center; }
+    @media (max-width: 760px) {
+      .tariff-cards { grid-template-columns: 1fr; }
+      .tariff-intro { margin-bottom: 42px; }
+      .tariff-legal { grid-template-columns: 1fr; gap: 10px; padding: 22px; }
+      .tariff-urgent { grid-template-columns: 1fr auto; gap: 12px; }
+      .tariff-payment-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) {
+      .tariff-item { grid-template-columns: 1fr; gap: 5px; }
+      .tariff-price { text-align: left; }
+      .tariff-urgent { grid-template-columns: 1fr; }
+      .tariff-urgent-price { font-size: 2.8rem; }
+      .tariff-card .button { width: 100%; }
+    }
+  </style>
+</head>
+
 <body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">K</span><span>Kemélo</span></a><button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><nav class="main-nav"><a href="index.html">Accueil</a><a href="index.html#services">Services</a><a href="tarification.html" aria-current="page">Tarification</a><a href="index.html#faq">Questions fréquentes</a><a href="politique-annulation.html">Annulation</a><a href="politique-confidentialite.html">Confidentialité</a></nav><a class="button button-small" href="index.html#reserver">Prendre rendez-vous</a></header>
-<main>
-<section class="page-hero"><p class="eyebrow">Clarté et transparence</p><h1>Une tarification simple et claire</h1><p>Les honoraires d'assermentation sont de 5 $ par serment, conformément à la réglementation applicable.</p></section>
-<section class="section section-wrap">
-<div class="notice"><strong>5 $ / serment</strong><p>La Loi sur les tribunaux judiciaires, à l'article 222, mentionne qu'un commissaire ne peut exiger un honoraire de plus de 5 $ pour recevoir une déposition sous serment.</p></div>
-<div class="pricing-grid">
-<article class="pricing-card"><p class="eyebrow">À distance</p><h2>Assermentation en ligne</h2><p class="muted">Le dossier 30 ou 365 est obligatoire.</p><div class="price-row"><div><b>Dossier 30</b><strong>5 $</strong><p>Création du dossier sécurisé et accès en tout temps pendant 30 jours à votre dossier OneDrive sécurisé.</p></div></div><div class="price-row"><div><b>Dossier 365</b><strong>15 $</strong><p>Création du dossier sécurisé et accès en tout temps pendant 365 jours à votre dossier OneDrive sécurisé.</p></div></div><div class="price-row"><div><b>Expédition (optionnelle)</b><strong>25 $</strong><p>Une enveloppe, impression noir et blanc jusqu'à 25 pages physiques, étiquette Postes Canada, signature obligatoire à la réception et numéro de suivi. Québec et Ontario seulement.</p></div></div><p class="fine-print">Les honoraires d'assermentation sont exclus des forfaits et s'appliquent selon la réglementation en vigueur.</p><a class="button" href="https://form.jotform.com/263166836164261" target="_blank" rel="noopener">Commencer une demande en ligne →</a></article>
-<article class="pricing-card pricing-card-highlight"><p class="eyebrow">À l'endroit de votre choix</p><h2>Service mobile</h2><div class="price-row"><div><b>Déplacement</b><strong>0,73 $ / km</strong><p>Aller-retour depuis le quartier Sainte-Foy, selon le calcul de l'application Driversnote qui utilise Google Maps. Disponible dans l'agglomération de Québec et de Lévis.</p></div></div><div class="price-row"><div><b>Dossier 30 (optionnel)</b><strong>10 $</strong><p>Création du dossier sécurisé, numérisation de documents papier jusqu'à 10 pages, numérisation recto verso de 2 pièces d'identité et accès OneDrive pendant 30 jours.</p></div></div><div class="price-row"><div><b>Dossier 365 (optionnel)</b><strong>20 $</strong><p>Mêmes services de numérisation, avec accès au dossier OneDrive pendant 365 jours.</p></div></div><div class="price-row"><div><b>Expédition (optionnelle)</b><strong>25 $</strong><p>Une enveloppe, impression noir et blanc jusqu'à 25 pages physiques, étiquette Postes Canada, signature obligatoire et numéro de suivi. Québec et Ontario seulement.</p></div></div><div class="price-row"><div><b>Impression (optionnelle)</b><strong>0,25 $ / page</strong><p>Impression noir et blanc, format lettre (8 ½ × 11), recto ou recto verso. Les documents doivent être fournis avant le rendez-vous.</p></div></div><p class="fine-print">Les honoraires d'assermentation sont exclus des forfaits et s'appliquent selon la réglementation en vigueur.</p><a class="button" href="https://form.jotform.com/263153639035255" target="_blank" rel="noopener">Demander un service mobile →</a></article>
-</div>
-<div class="urgent-band tariff-urgent"><div class="urgent-inner"><div><p class="eyebrow">Option accélérée</p><h2>Traitement en urgence</h2><p>Supplément de 20 $. Une demande dans les trois prochaines heures n'est pas une garantie de rendez-vous. La disponibilité doit être confirmée.</p></div><div class="urgent-price">+20 <small>$</small></div></div></div>
-<section class="payment-panel"><h2>Modes de paiement</h2><div class="payment-options"><div><b>Virement Interac</b><p>Paiement après le rendez-vous, sur réception de la facture envoyée par courriel. Les modalités sont indiquées sur la facture.</p></div><div><b>Carte de crédit</b><p>Paiement après le rendez-vous, sur réception de la facture.</p></div></div></section>
-</section></main>
-<footer class="site-footer"><a class="brand brand-footer" href="index.html"><span class="brand-mark">K</span><span>Kemélo</span></a><p>Services d'assermentation · Québec et environs</p><div class="footer-links"><a href="index.html">Accueil</a><a href="politique-annulation.html">Retard et annulation</a><a href="politique-confidentialite.html">Confidentialité</a><a href="mailto:info@kemelo.ca">info@kemelo.ca</a></div><small>© 2026 Kemélo. Tous droits réservés. Kemélo™ est une marque de commerce utilisée par Jean K Laflamme.</small></footer>
-</body></html>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Kemélo, accueil">
+    <img src="assets/kemelo-logo.png" alt="Kemélo – Services d'assermentation">
+  </a>
+
+  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+  <nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#services">Services</a>
+    <a href="tarification.html" aria-current="page">Tarification</a>
+    <a href="index.html#faq">Questions fréquentes</a>
+    <a href="politique-annulation.html">Annulation</a>
+    <a href="politique-confidentialite.html">Confidentialité</a>
+  </nav>
+
+  <a class="button button-small" href="index.html#reserver">Prendre rendez-vous</a>
+</header>
+
+<main class="tariff-page">
+  <section class="tariff-hero">
+    <div class="tariff-hero-inner">
+      <p class="eyebrow">Clarté et transparence</p>
+      <h1>Une tarification simple et claire</h1>
+      <p>Choisissez le service qui vous convient. Les frais sont présentés clairement afin que vous puissiez connaître les coûts applicables avant de réserver.</p>
+    </div>
+  </section>
+
+  <div class="tariff-intro">
+    <div class="tariff-legal">
+      <div class="tariff-legal-price">5 $ <span style="font-size:.45em;font-weight:700">/ serment</span></div>
+      <p><strong>Honoraires d'assermentation</strong><br>
+      La Loi sur les tribunaux judiciaires, à l'article 222, mentionne qu'un commissaire ne peut exiger un honoraire de plus de 5 $ pour recevoir une déposition sous serment.</p>
+    </div>
+  </div>
+
+  <div class="tariff-content">
+    <div class="tariff-section-heading">
+      <p class="eyebrow">Nos services</p>
+      <h2>Deux façons de vous accompagner</h2>
+      <p>Les honoraires d'assermentation s'ajoutent aux forfaits et aux frais applicables indiqués ci-dessous.</p>
+    </div>
+
+    <div class="tariff-cards">
+      <article class="tariff-card">
+        <div class="tariff-card-top">
+          <span class="tariff-tag">À distance</span>
+          <h2>Assermentation en ligne</h2>
+          <p class="tariff-card-subtitle">Un rendez-vous par visioconférence, sans déplacement. Le dossier 30 ou 365 est obligatoire.</p>
+        </div>
+
+        <div class="tariff-items">
+          <div class="tariff-item">
+            <div>
+              <h3>Dossier 30</h3>
+              <p>Création du dossier sécurisé et accès en tout temps pendant 30 jours à votre dossier OneDrive sécurisé.</p>
+            </div>
+            <div class="tariff-price">5 $</div>
+          </div>
+
+          <div class="tariff-item">
+            <div>
+              <h3>Dossier 365</h3>
+              <p>Création du dossier sécurisé et accès en tout temps pendant 365 jours à votre dossier OneDrive sécurisé.</p>
+            </div>
+            <div class="tariff-price">15 $</div>
+          </div>
+
+          <div class="tariff-item">
+            <div>
+              <h3>Expédition <span style="font-weight:500;color:#778293">(optionnelle)</span></h3>
+              <p>Une enveloppe, impression noir et blanc jusqu'à 25 pages physiques, étiquette Postes Canada, signature obligatoire à la réception et numéro de suivi. Québec et Ontario seulement.</p>
+            </div>
+            <div class="tariff-price">25 $</div>
+          </div>
+        </div>
+
+        <p class="tariff-footnote">Les honoraires d'assermentation sont exclus des forfaits et s'appliquent selon la réglementation en vigueur.</p>
+        <a class="button" href="https://form.jotform.com/263166836164261" target="_blank" rel="noopener">Commencer une demande en ligne →</a>
+      </article>
+
+      <article class="tariff-card featured">
+        <div class="tariff-card-top">
+          <span class="tariff-tag">À l'endroit de votre choix</span>
+          <h2>Service mobile</h2>
+          <p class="tariff-card-subtitle">Un service à votre adresse, dans le territoire desservi par Kemélo.</p>
+        </div>
+
+        <div class="tariff-items">
+          <div class="tariff-item">
+            <div>
+              <h3>Déplacement</h3>
+              <p>Aller-retour depuis le quartier Sainte-Foy, selon le calcul de l'application Driversnote qui utilise Google Maps. Disponible dans l'agglomération de Québec et de Lévis.</p>
+            </div>
+            <div class="tariff-price">0,73 $ <span style="font-size:.65em">/ km</span></div>
+          </div>
+
+          <div class="tariff-item">
+            <div>
+              <h3>Dossier 30 <span style="font-weight:500;color:#778293">(optionnel)</span></h3>
+              <p>Création du dossier sécurisé, numérisation de documents papier jusqu'à 10 pages, numérisation recto verso de 2 pièces d'identité et accès OneDrive pendant 30 jours.</p>
+            </div>
+            <div class="tariff-price">10 $</div>
+          </div>
+
+          <div class="tariff-item">
+            <div>
+              <h3>Dossier 365 <span style="font-weight:500;color:#778293">(optionnel)</span></h3>
+              <p>Mêmes services de numérisation, avec accès au dossier OneDrive pendant 365 jours.</p>
+            </div>
+            <div class="tariff-price">20 $</div>
+          </div>
+
+          <div class="tariff-item">
+            <div>
+              <h3>Expédition <span style="font-weight:500;color:#778293">(optionnelle)</span></h3>
+              <p>Une enveloppe, impression noir et blanc jusqu'à 25 pages physiques, étiquette Postes Canada, signature obligatoire et numéro de suivi. Québec et Ontario seulement.</p>
+            </div>
+            <div class="tariff-price">25 $</div>
+          </div>
+
+          <div class="tariff-item">
+            <div>
+              <h3>Impression <span style="font-weight:500;color:#778293">(optionnelle)</span></h3>
+              <p>Impression noir et blanc, format lettre (8 ½ × 11), recto ou recto verso. Les documents doivent être fournis avant le rendez-vous.</p>
+            </div>
+            <div class="tariff-price">0,25 $ <span style="font-size:.65em">/ page</span></div>
+          </div>
+        </div>
+
+        <p class="tariff-footnote">Les honoraires d'assermentation sont exclus des forfaits et s'appliquent selon la réglementation en vigueur.</p>
+        <a class="button" href="https://form.jotform.com/263153639035255" target="_blank" rel="noopener">Demander un service mobile →</a>
+      </article>
+    </div>
+
+    <section class="tariff-urgent" aria-labelledby="tariff-urgent-title">
+      <div class="tariff-urgent-copy">
+        <p class="eyebrow">Option accélérée</p>
+        <h2 id="tariff-urgent-title">Traitement en urgence</h2>
+        <p>Un supplément de 20 $ s'applique. Une demande dans les trois prochaines heures ne garantit pas un rendez-vous : la disponibilité doit être confirmée par Kemélo.</p>
+      </div>
+      <div class="tariff-urgent-price">+20 <small>$</small></div>
+    </section>
+
+    <section class="tariff-payment" aria-labelledby="tariff-payment-title">
+      <h2 id="tariff-payment-title">Modes de paiement</h2>
+      <div class="tariff-payment-grid">
+        <div class="tariff-payment-option">
+          <h3>Virement Interac</h3>
+          <p>Paiement après le rendez-vous, sur réception de la facture envoyée par courriel. Les modalités sont indiquées sur la facture.</p>
+        </div>
+        <div class="tariff-payment-option">
+          <h3>Carte de crédit</h3>
+          <p>Paiement après le rendez-vous, sur réception de la facture.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="tariff-bottom-note">Une question concernant un tarif ou un service? Écrivez-nous à <a href="mailto:info@kemelo.ca">info@kemelo.ca</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a class="brand brand-footer" href="index.html" aria-label="Kemélo, accueil">
+    <img src="assets/logo.complet.blanc" alt="Kemélo – Services d'assermentation" class="brand-logo">
+  </a>
+
+  <p>Services d'assermentation · Québec et environs</p>
+
+  <div class="footer-links">
+    <a href="index.html">Accueil</a>
+    <a href="tarification.html">Tarification</a>
+    <a href="politique-annulation.html">Retard et annulation</a>
+    <a href="politique-confidentialite.html">Confidentialité</a>
+    <a href="mailto:info@kemelo.ca">info@kemelo.ca</a>
+  </div>
+
+  <small>© 2026 Kemélo. Tous droits réservés. Kemélo™ est une marque de commerce utilisée par Jean K Laflamme.</small>
+</footer>
+</body>
+</html>
