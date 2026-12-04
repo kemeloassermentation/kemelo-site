@@ -131,6 +131,47 @@
       .tariff-urgent-price { font-size: 2.8rem; }
       .tariff-card .button { width: 100%; }
     }
+
+    .tariff-policy {
+      margin: 34px 0 26px;
+      padding: clamp(22px, 4vw, 32px);
+      color: #5f6b7a;
+      background: #fff;
+      border: 1px solid rgba(0,41,93,.12);
+      border-left: 5px solid #DC9F01;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,25,60,.05);
+    }
+    .tariff-policy-heading .eyebrow {
+      margin: 0 0 8px;
+      color: #9a7000;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .tariff-policy h2 {
+      margin: 0 0 15px;
+      color: #00295D;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+    }
+    .tariff-policy ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .tariff-policy li {
+      margin: 9px 0;
+      line-height: 1.65;
+    }
+    .tariff-policy li strong { color: #00295D; }
+    .tariff-policy-more { margin: 16px 0 0; line-height: 1.6; }
+    .tariff-policy a {
+      color: #00295D;
+      font-weight: 700;
+      text-decoration-color: #DC9F01;
+      text-underline-offset: 3px;
+    }
+
   </style>
 </head>
 
@@ -290,6 +331,19 @@
           <p>Paiement après le rendez-vous, sur réception de la facture.</p>
         </div>
       </div>
+    </section>
+
+    <section class="tariff-policy" aria-labelledby="tariff-policy-title">
+      <div class="tariff-policy-heading">
+        <p class="eyebrow">À prendre en compte avant de réserver</p>
+        <h2 id="tariff-policy-title">Annulation et retard</h2>
+      </div>
+      <ul>
+        <li><strong>Annulation ou modification :</strong> au moins 12 heures à l'avance. Les demandes plus tardives sont normalement refusées, sauf exception à la discrétion de Kemélo.</li>
+        <li><strong>Retard :</strong> un délai de grâce de 10 minutes est accordé. Après ce délai, le rendez-vous peut être annulé et considéré comme une non-présentation.</li>
+        <li><strong>Frais :</strong> des frais de 5 $ peuvent être facturés dans ces situations. Si une carte a été fournie à la réservation, elle peut être débitée selon les conditions acceptées.</li>
+      </ul>
+      <p class="tariff-policy-more">Pour connaître tous les détails, consultez la <a href="politique-annulation.html">politique complète de retard et d'annulation</a>.</p>
     </section>
 
     <p class="tariff-bottom-note">Une question concernant un tarif ou un service? Écrivez-nous à <a href="mailto:info@kemelo.ca">info@kemelo.ca</a>.</p>
