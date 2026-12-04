@@ -1,9 +1,256 @@
 <!doctype html>
-<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politique de retard et d'annulation | Kemélo</title><link rel="canonical" href="https://kemelo.ca/politique-de-retard-et-dannulation"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/script.js"></script></head><body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">K</span><span>Kemélo</span></a><button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><nav class="main-nav"><a href="index.html">Accueil</a><a href="index.html#services">Services</a><a href="tarification.html">Tarification</a><a href="index.html#faq">Questions fréquentes</a></nav><a class="button button-small" href="index.html#reserver">Prendre rendez-vous</a></header>
-<main><section class="page-hero"><p class="eyebrow">Informations importantes</p><h1>Politique de retard et d'annulation</h1><p>Afin d'assurer le bon déroulement des rendez-vous et de respecter les disponibilités de chacun, les conditions suivantes s'appliquent à toute réservation auprès de Kemélo.</p></section><section class="policy-content section-wrap">
-<h2>1. Annulation et modification d'un rendez-vous</h2><p>Toute annulation ou demande de modification doit être effectuée au moins 12 heures avant l'heure prévue du rendez-vous.</p><p>Les demandes effectuées à moins de 12 heures du rendez-vous ne sont normalement pas acceptées, sauf circonstances exceptionnelles à la discrétion de Kemélo.</p>
-<h2>2. Retard</h2><p>Le client doit être présent et disponible à l'heure convenue.</p><p>Un délai de grâce de 10 minutes est accordé. Au-delà de ce délai, si le client ne s'est toujours pas présenté ou n'est pas disponible pour débuter la rencontre, le rendez-vous pourra être considéré comme une non-présentation et annulé.</p>
-<h2>3. Frais</h2><p>Dans les cas précédents, des frais de 5 $ CAD seront facturés au client.</p><p>Lorsque le client a fourni une carte de paiement lors de la réservation, les frais pourront être prélevés sur celle-ci conformément aux conditions acceptées au moment de la réservation.</p>
-<h2>4. Engagement du client</h2><p>En effectuant une réservation auprès de Kemélo, le client reconnaît avoir pris connaissance de la présente politique et accepte de s'y conformer.</p><p>Merci de votre compréhension et de votre collaboration.</p></section></main>
-<footer class="site-footer"><a class="brand brand-footer" href="index.html"><span class="brand-mark">K</span><span>Kemélo</span></a><div class="footer-links"><a href="tarification.html">Tarification</a><a href="politique-confidentialite.html">Confidentialité</a><a href="mailto:info@kemelo.ca">info@kemelo.ca</a></div><small>© 2026 Kemélo. Tous droits réservés. Kemélo™ est une marque de commerce utilisée par Jean K Laflamme.</small></footer></body></html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consultez la politique de retard et d'annulation des rendez-vous de Kemélo.">
+  <meta name="theme-color" content="#00295D">
+  <title>Politique de retard et d'annulation | Kemélo</title>
+  <link rel="canonical" href="https://kemelo.ca/politique-de-retard-et-dannulation">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/script.js"></script>
+
+  <style>
+    .policy-page {
+      --policy-navy: #00295D;
+      --policy-gold: #DC9F01;
+      --policy-ivory: #F7F6F2;
+      background: var(--policy-ivory);
+      padding-bottom: 76px;
+    }
+    .policy-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(64px, 8vw, 104px) 24px 88px;
+      color: #fff;
+      text-align: center;
+      background: var(--policy-navy);
+    }
+    .policy-hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -120px;
+      bottom: -230px;
+      border: 1px solid rgba(220,159,1,.42);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(220,159,1,.06), 0 0 0 58px rgba(220,159,1,.04);
+      pointer-events: none;
+    }
+    .policy-hero-inner { position: relative; z-index: 1; max-width: 850px; margin: 0 auto; }
+    .policy-hero .eyebrow { color: #F2C75E; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .policy-hero h1 {
+      max-width: 850px;
+      margin: 14px auto 18px;
+      color: #fff;
+      font-size: clamp(2.1rem, 5vw, 3.55rem);
+      line-height: 1.08;
+    }
+    .policy-hero p:not(.eyebrow) {
+      max-width: 730px;
+      margin: 0 auto;
+      color: rgba(255,255,255,.84);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+    .policy-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 940px;
+      margin: -30px auto 0;
+      padding: 0 22px;
+    }
+    .policy-intro {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 26px;
+      padding: 22px 26px;
+      background: #fff;
+      border: 1px solid rgba(0,41,93,.1);
+      border-left: 5px solid var(--policy-gold);
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,25,60,.08);
+    }
+    .policy-intro-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--policy-navy);
+      background: #fbf4df;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .policy-intro p { margin: 0; color: #536071; line-height: 1.65; }
+    .policy-intro strong { color: var(--policy-navy); }
+    .policy-sections { display: grid; gap: 18px; }
+    .policy-card {
+      padding: clamp(24px, 4vw, 34px);
+      background: #fff;
+      border: 1px solid rgba(0,41,93,.1);
+      border-radius: 17px;
+      box-shadow: 0 10px 30px rgba(0,25,60,.055);
+    }
+    .policy-card-heading {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+    .policy-number {
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--policy-navy);
+      background: #fbf4df;
+      border: 1px solid rgba(220,159,1,.35);
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .policy-card h2 {
+      margin: 0;
+      color: var(--policy-navy);
+      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+      line-height: 1.25;
+    }
+    .policy-card p {
+      margin: 0 0 12px;
+      color: #5f6b7a;
+      line-height: 1.75;
+    }
+    .policy-card p:last-child { margin-bottom: 0; }
+    .policy-highlight {
+      margin-top: 16px;
+      padding: 15px 18px;
+      color: #344255;
+      background: #f4f6f9;
+      border-radius: 10px;
+      line-height: 1.65;
+    }
+    .policy-highlight strong { color: var(--policy-navy); }
+    .policy-closing {
+      margin-top: 24px;
+      padding: clamp(24px, 4vw, 34px);
+      color: #fff;
+      text-align: center;
+      background: var(--policy-navy);
+      border-radius: 17px;
+    }
+    .policy-closing p { margin: 0; color: rgba(255,255,255,.86); line-height: 1.7; }
+    .policy-closing strong { color: #F2C75E; }
+    .policy-page .site-footer .brand-logo {
+      display: block;
+      width: 180px;
+      max-width: 100%;
+      height: 60px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    @media (max-width: 600px) {
+      .policy-intro { grid-template-columns: 1fr; gap: 12px; padding: 21px; }
+      .policy-card-heading { align-items: flex-start; gap: 12px; }
+      .policy-number { flex-basis: 38px; width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Kemélo, accueil">
+    <img src="assets/kemelo-logo.png" alt="Kemélo – Services d'assermentation">
+  </a>
+
+  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+  <nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#services">Services</a>
+    <a href="tarification.html">Tarification</a>
+    <a href="index.html#faq">Questions fréquentes</a>
+    <a href="politique-annulation.html" aria-current="page">Annulation</a>
+    <a href="politique-confidentialite.html">Confidentialité</a>
+  </nav>
+
+  <a class="button button-small" href="index.html#reserver">Prendre rendez-vous</a>
+</header>
+
+<main class="policy-page">
+  <section class="policy-hero">
+    <div class="policy-hero-inner">
+      <p class="eyebrow">Informations importantes</p>
+      <h1>Politique de retard et d'annulation</h1>
+      <p>Afin d'assurer le bon déroulement des rendez-vous et de respecter les disponibilités de chacun, les conditions suivantes s'appliquent à toute réservation auprès de Kemélo.</p>
+    </div>
+  </section>
+
+  <div class="policy-wrap">
+    <div class="policy-intro">
+      <div class="policy-intro-icon" aria-hidden="true">!</div>
+      <p><strong>À retenir :</strong> toute annulation ou modification doit être demandée au moins 12 heures avant le rendez-vous. Un délai de grâce de 10 minutes est accordé en cas de retard.</p>
+    </div>
+
+    <div class="policy-sections">
+      <section class="policy-card">
+        <div class="policy-card-heading">
+          <span class="policy-number">01</span>
+          <h2>Annulation et modification d'un rendez-vous</h2>
+        </div>
+        <p>Toute annulation ou demande de modification doit être effectuée au moins 12 heures avant l'heure prévue du rendez-vous.</p>
+        <p>Les demandes effectuées à moins de 12 heures du rendez-vous ne sont normalement pas acceptées, sauf circonstances exceptionnelles à la discrétion de Kemélo.</p>
+      </section>
+
+      <section class="policy-card">
+        <div class="policy-card-heading">
+          <span class="policy-number">02</span>
+          <h2>Retard</h2>
+        </div>
+        <p>Le client doit être présent et disponible à l'heure convenue.</p>
+        <p>Un délai de grâce de 10 minutes est accordé. Au-delà de ce délai, si le client ne s'est toujours pas présenté ou n'est pas disponible pour débuter la rencontre, le rendez-vous pourra être considéré comme une non-présentation et annulé.</p>
+      </section>
+
+      <section class="policy-card">
+        <div class="policy-card-heading">
+          <span class="policy-number">03</span>
+          <h2>Frais</h2>
+        </div>
+        <p>Dans les cas précédents, des frais de 5 $ CAD seront facturés au client.</p>
+        <div class="policy-highlight">
+          Lorsque le client a fourni une carte de paiement lors de la réservation, <strong>les frais pourront être prélevés sur celle-ci</strong> conformément aux conditions acceptées au moment de la réservation.
+        </div>
+      </section>
+
+      <section class="policy-card">
+        <div class="policy-card-heading">
+          <span class="policy-number">04</span>
+          <h2>Engagement du client</h2>
+        </div>
+        <p>En effectuant une réservation auprès de Kemélo, le client reconnaît avoir pris connaissance de la présente politique et accepte de s'y conformer.</p>
+      </section>
+    </div>
+
+    <div class="policy-closing">
+      <p><strong>Merci de votre compréhension et de votre collaboration.</strong></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a class="brand brand-footer" href="index.html" aria-label="Kemélo, accueil">
+    <img class="brand-logo" src="assets/logo.complet.blanc" alt="Kemélo – Services d'assermentation">
+  </a>
+  <div class="footer-links">
+    <a href="tarification.html">Tarification</a>
+    <a href="politique-confidentialite.html">Confidentialité</a>
+    <a href="mailto:info@kemelo.ca">info@kemelo.ca</a>
+  </div>
+  <small>© 2026 Kemélo. Tous droits réservés. Kemélo™ est une marque de commerce utilisée par Jean K Laflamme.</small>
+</footer>
+</body>
+</html>
