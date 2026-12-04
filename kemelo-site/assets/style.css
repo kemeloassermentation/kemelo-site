@@ -1120,3 +1120,25 @@ header.site-header > a.brand > img {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* LOGO COMPLET DANS LE PIED DE PAGE */
+
+.site-footer .brand-footer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 190px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.site-footer .brand-footer img {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  max-height: 75px;
+  object-fit: contain;
+  object-position: left center;
+}
