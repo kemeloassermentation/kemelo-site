@@ -652,6 +652,16 @@ section[id] { scroll-margin-top: 110px; }
   font-weight: 700;
 }
 
+/* LOGO COMPLET — PIED DE PAGE */
+.site-footer .brand-footer .brand-logo {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: 60px;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .brand-mark {
   width: 42px;
   height: 42px;
