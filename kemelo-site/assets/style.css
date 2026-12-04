@@ -33,9 +33,9 @@ a {
   color: inherit;
 }
 
-/* =====================================
-   EN-TÊTE ET NAVIGATION
-   ===================================== */
+/* =========================
+   EN-TÊTE ET LOGO
+========================= */
 
 .site-header {
   min-height: 76px;
@@ -93,9 +93,9 @@ a {
   color: var(--gold);
 }
 
-/* =====================================
+/* =========================
    BOUTONS
-   ===================================== */
+========================= */
 
 .button {
   display: inline-flex;
@@ -140,33 +140,27 @@ a {
   border: 0;
   font-size: 25px;
   color: var(--navy);
-  cursor: pointer;
 }
 
-/* =====================================
+/* =========================
    SECTION PRINCIPALE
-   ===================================== */
+========================= */
 
 .hero {
-  min-height: 610px;
+  min-height: 650px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
   align-items: center;
-  padding: 76px clamp(24px,8vw,120px);
-  gap: 55px;
+  padding: 65px clamp(24px,5vw,76px);
+  gap: clamp(35px,5vw,75px);
   background:
-    radial-gradient(
-      ellipse at 90% 20%,
-      #fff 0,
-      rgba(255,255,255,.5) 30%,
-      transparent 60%
-    ),
+    radial-gradient(ellipse at 90% 20%,#fff 0,rgba(255,255,255,.5) 30%,transparent 60%),
     linear-gradient(115deg,#f7f6f2 0%,#f2eee5 100%);
   overflow: hidden;
 }
 
 .hero-content {
-  max-width: 650px;
+  max-width: 610px;
   position: relative;
   z-index: 1;
 }
@@ -182,7 +176,7 @@ a {
 
 .hero h1 {
   font-family: Georgia,serif;
-  font-size: clamp(42px,5.3vw,72px);
+  font-size: clamp(42px,5vw,70px);
   line-height: 1.04;
   letter-spacing: -2.3px;
   color: var(--navy);
@@ -225,44 +219,75 @@ a {
   margin-right: 5px;
 }
 
-/* =====================================
-   NOUVELLE PHOTOGRAPHIE KEMÉLO
-   ===================================== */
+/* =========================
+   PHOTOGRAPHIE PRINCIPALE
+========================= */
 
-.hero-photo {
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
+.hero-art.hero-photo {
   position: relative;
+  width: 100%;
+  max-width: 780px;
+  height: clamp(350px,39vw,490px);
+  justify-self: end;
+  display: block;
+  padding: 11px;
+  border-radius: 23px;
+  border: 1px solid rgba(220,159,1,.75);
+  background: linear-gradient(145deg,#fff,#f1ecdf);
+  box-shadow:
+    0 25px 65px rgba(0,41,93,.15),
+    0 5px 18px rgba(0,41,93,.06);
+  overflow: visible;
+  isolation: isolate;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* Deuxième contour décoratif */
+
+.hero-art.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Petit accent doré dans le coin */
+
+.hero-art.hero-photo::after {
+  content: "";
+  position: absolute;
+  width: 75px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 10px;
+  top: -3px;
+  right: 45px;
+  z-index: 3;
 }
 
 .hero-photo-image {
   display: block;
   width: 100%;
-  max-width: 650px;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
   object-position: center;
   border-radius: 14px;
-  box-shadow: 0 18px 55px rgba(0,41,93,.13);
+  box-shadow: inset 0 0 0 1px rgba(0,41,93,.08);
 }
 
-/* Masquer les anciennes illustrations */
-
-.hero-photo .art-orbit,
-.hero-photo .art-document,
-.hero-photo .art-feather,
-.hero-photo .art-caption {
-  display: none;
+.hero-art.hero-photo:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 32px 75px rgba(0,41,93,.19),
+    0 7px 20px rgba(0,41,93,.08);
 }
 
-/* =====================================
+/* =========================
    BANDEAU TARIFICATION
-   ===================================== */
+========================= */
 
 .price-ribbon {
   margin: 36px auto 0;
@@ -305,9 +330,9 @@ a {
   color: #ffd36a;
 }
 
-/* =====================================
-   SECTIONS GÉNÉRALES
-   ===================================== */
+/* =========================
+   SECTIONS
+========================= */
 
 .section {
   padding-top: 100px;
@@ -342,9 +367,9 @@ a {
   margin: 0;
 }
 
-/* =====================================
-   CARTES DE SERVICES
-   ===================================== */
+/* =========================
+   SERVICES
+========================= */
 
 .service-grid {
   display: grid;
@@ -412,9 +437,9 @@ a {
   font-size: 25px;
 }
 
-/* =====================================
-   BANDEAU URGENCE
-   ===================================== */
+/* =========================
+   URGENCE
+========================= */
 
 .urgent-band {
   background: var(--navy);
@@ -454,9 +479,9 @@ a {
   font-size: 24px;
 }
 
-/* =====================================
-   ÉTAPES DE RÉSERVATION
-   ===================================== */
+/* =========================
+   ÉTAPES
+========================= */
 
 .steps {
   display: grid;
@@ -498,9 +523,9 @@ a {
   margin-top: 30px;
 }
 
-/* =====================================
+/* =========================
    À PROPOS
-   ===================================== */
+========================= */
 
 .about-section {
   background: #eeeae1;
@@ -569,9 +594,9 @@ a {
   border-radius: 8px;
 }
 
-/* =====================================
+/* =========================
    QUESTIONS FRÉQUENTES
-   ===================================== */
+========================= */
 
 .faq-section {
   padding-bottom: 110px;
@@ -613,9 +638,9 @@ a {
   text-underline-offset: 4px;
 }
 
-/* =====================================
+/* =========================
    PIED DE PAGE
-   ===================================== */
+========================= */
 
 .site-footer {
   background: #071b34;
@@ -651,9 +676,9 @@ a {
   color: #9eafc3;
 }
 
-/* =====================================
+/* =========================
    PAGES SECONDAIRES
-   ===================================== */
+========================= */
 
 .page-hero {
   padding: 95px 24px 75px;
@@ -697,10 +722,6 @@ a {
   color: #5d5b50;
   font-size: 13px;
 }
-
-/* =====================================
-   TARIFICATION
-   ===================================== */
 
 .pricing-grid {
   display: grid;
@@ -769,10 +790,6 @@ a {
   margin: 35px 0;
 }
 
-/* =====================================
-   PAIEMENT
-   ===================================== */
-
 .payment-panel {
   margin-top: 55px;
   padding: 35px;
@@ -800,10 +817,6 @@ a {
   color: var(--muted);
 }
 
-/* =====================================
-   POLITIQUES
-   ===================================== */
-
 .policy-content {
   max-width: 850px;
   padding-top: 60px;
@@ -826,12 +839,11 @@ a {
   padding: 4px 0;
 }
 
-/* =====================================
+/* =========================
    TABLETTES
-   ===================================== */
+========================= */
 
-@media (max-width: 950px) {
-
+@media(max-width:950px) {
   .main-nav {
     gap: 12px;
   }
@@ -846,33 +858,39 @@ a {
   }
 
   .hero {
-    padding: 65px 6vw;
-    gap: 25px;
+    grid-template-columns: .9fr 1.1fr;
+    padding: 55px 4vw;
+    gap: 28px;
   }
 
-  .hero-photo {
-    padding: 5px;
+  .hero h1 {
+    font-size: clamp(40px,5vw,54px);
   }
 
-  .hero-photo-image {
-    max-width: 100%;
+  .hero-art.hero-photo {
+    height: 370px;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    margin: 22px 0 26px;
+  }
+
+  .trust-points {
+    gap: 12px;
   }
 }
 
-/* =====================================
-   TÉLÉPHONES
-   ===================================== */
+/* =========================
+   MOBILES
+========================= */
 
-@media (max-width: 760px) {
-
+@media(max-width:760px) {
   .site-header {
-    min-height: 66px;
     height: 66px;
-  }
-
-  .brand {
-    font-size: 24px;
-    gap: 8px;
   }
 
   .brand-logo {
@@ -896,15 +914,10 @@ a {
     border-bottom: 1px solid var(--line);
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
   }
 
   .main-nav.open {
     display: flex;
-  }
-
-  .main-nav a {
-    font-size: 14px;
   }
 
   .site-header>.button {
@@ -913,40 +926,44 @@ a {
 
   .hero {
     grid-template-columns: 1fr;
-    padding: 55px 25px 35px;
-    gap: 20px;
-    min-height: auto;
+    padding: 55px 25px 40px;
+    gap: 35px;
+  }
+
+  .hero-content {
+    max-width: 100%;
   }
 
   .hero h1 {
-    font-size: clamp(40px,9vw,48px);
-    letter-spacing: -1.5px;
+    font-size: clamp(43px,10vw,54px);
+    letter-spacing: -1.8px;
   }
 
   .hero-lead {
     font-size: 16px;
   }
 
-  .hero-photo {
+  .hero-art.hero-photo {
     width: 100%;
-    padding: 10px 0;
-    margin-top: 5px;
+    max-width: 100%;
+    height: clamp(260px,70vw,380px);
+    justify-self: center;
+    padding: 8px;
+    border-radius: 17px;
   }
 
   .hero-photo-image {
-    width: 100%;
-    max-width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .hero-art.hero-photo::before {
+    inset: 5px;
     border-radius: 12px;
   }
 
-  .hero-actions {
-    margin: 24px 0;
-  }
-
-  .trust-points {
-    gap: 10px 16px;
+  .hero-art.hero-photo::after {
+    width: 55px;
+    right: 28px;
   }
 
   .price-ribbon {
@@ -978,7 +995,6 @@ a {
 
   .urgent-inner {
     align-items: flex-start;
-    flex-direction: column;
   }
 
   .urgent-price {
@@ -1012,37 +1028,5 @@ a {
 
   .pricing-card .button {
     width: 100%;
-  }
-
-  .footer-links {
-    gap: 14px;
-  }
-}
-
-/* =====================================
-   PETITS TÉLÉPHONES
-   ===================================== */
-
-@media (max-width: 400px) {
-
-  .hero {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  .hero h1 {
-    font-size: 38px;
-  }
-
-  .hero-actions .button {
-    width: 100%;
-  }
-
-  .trust-points {
-    flex-direction: column;
-  }
-
-  .brand {
-    font-size: 22px;
   }
 }
