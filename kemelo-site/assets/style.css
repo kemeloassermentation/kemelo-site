@@ -105,7 +105,7 @@ section[id] { scroll-margin-top: 110px; }
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: color .2s ease;
+  transition: color .22s ease;
 }
 
 .main-nav a:hover,
@@ -141,14 +141,16 @@ section[id] { scroll-margin-top: 110px; }
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  box-shadow: 0 3px 10px rgba(0, 41, 93, .10);
+  transition: background .22s ease, border-color .22s ease, color .22s ease, transform .22s ease, box-shadow .22s ease;
 }
 
 .button:hover {
   color: white;
   background: #073B7C;
   border-color: #073B7C;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(0, 41, 93, .16);
 }
 
 .button-small {
@@ -703,6 +705,50 @@ section[id] { scroll-margin-top: 110px; }
   color: #AEBBCD;
   font-size: 11px;
   text-align: center;
+}
+
+
+/* INTERACTIONS SUBTILES — SURVOL, CLAVIER ET APPAREILS TACTILES */
+@media (hover: hover) and (pointer: fine) {
+  .service-card,
+  .step,
+  .review-card,
+  .tariff-card,
+  .policy-card,
+  .privacy-card,
+  .faq-contact {
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+
+  .service-card:hover,
+  .step:hover,
+  .review-card:hover,
+  .tariff-card:hover,
+  .policy-card:hover,
+  .privacy-card:hover,
+  .faq-contact:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 41, 93, .12);
+    border-color: rgba(220, 159, 1, .42);
+  }
+
+  .main-nav a:hover,
+  .footer-links a:hover,
+  .text-link:hover,
+  .faq-list summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Repère visible lors de la navigation au clavier */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* RESPONSIVE — TABLETTES */
