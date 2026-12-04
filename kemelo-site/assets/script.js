@@ -1,20 +1,18 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
 
-  if (!toggle || !nav) {
-    console.error("Menu mobile introuvable.");
-    return;
-  }
+  if (!toggle || !nav) return;
 
   toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+    const open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
 
   nav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-      nav.classList.remove("open");
+      nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
     });
   });
