@@ -1121,24 +1121,26 @@ header.site-header > a.brand > img {
   }
 }
 
-/* LOGO COMPLET DANS LE PIED DE PAGE */
+/* LOGO COMPLET — PIED DE PAGE */
 
 .site-footer .brand-footer {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  width: 190px;
-  max-width: 100%;
+  width: 110px !important;
+  max-width: 110px !important;
+  height: 45px !important;
+  max-height: 45px !important;
   margin-bottom: 12px;
   overflow: hidden;
 }
 
 .site-footer .brand-footer img {
   display: block;
-  width: 190px;
-  max-width: 100%;
-  height: auto;
-  max-height: 75px;
+  width: 110px !important;
+  max-width: 110px !important;
+  height: 45px !important;
+  max-height: 45px !important;
   object-fit: contain;
   object-position: left center;
 }
