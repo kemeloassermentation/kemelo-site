@@ -1,8 +1,8 @@
-/* =====================================================
-   KEMÉLO — STYLE COMPLET
+/* =========================================================
+   KEMÉLO — FEUILLE DE STYLE COMPLÈTE
    Compatible avec le index.html fourni
    Bleu : #00295D | Or : #DC9F01 | Ivoire : #F7F6F2
-===================================================== */
+========================================================= */
 
 :root {
   --bleu: #00295D;
@@ -17,13 +17,11 @@
   --largeur: 1160px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 110px;
 }
 
 body {
@@ -41,108 +39,64 @@ img {
   height: auto;
 }
 
-a {
-  color: inherit;
-}
+a { color: inherit; }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+button, input, textarea, select { font: inherit; }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   margin-top: 0;
   color: var(--bleu);
 }
 
-h1,
-h2 {
+h1, h2 {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-p {
-  margin: 0 0 16px;
-}
+p { margin: 0 0 16px; }
 
-ul {
-  padding-left: 21px;
-}
+ul { padding-left: 21px; }
 
-section[id] {
-  scroll-margin-top: 100px;
-}
+section[id] { scroll-margin-top: 110px; }
 
-/* =====================================================
-   EN-TÊTE — LOGO ET NAVIGATION
-===================================================== */
+/* EN-TÊTE — HTML : header.site-header avec enfants directs */
 
-header.site-header {
+.site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
-  height: 92px !important;
-  min-height: 92px !important;
-  max-height: 92px !important;
+  min-height: 92px;
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
-  padding: 10px max(24px, calc((100% - 1160px) / 2));
-  overflow: visible;
-  background: rgba(255, 255, 255, .98);
-  border-bottom: 1px solid rgba(0, 41, 93, .10);
-  box-shadow: 0 4px 18px rgba(0, 41, 93, .035);
+  gap: 28px;
+  padding: 12px max(24px, calc((100% - var(--largeur)) / 2));
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid rgba(0,41,93,.10);
+  box-shadow: 0 4px 18px rgba(0,41,93,.035);
 }
 
-/* Règle très précise pour empêcher le logo de grossir */
-
-header.site-header > a.brand {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex: 0 0 220px !important;
-  width: 220px !important;
-  min-width: 220px !important;
-  max-width: 220px !important;
-  height: 72px !important;
-  min-height: 0 !important;
-  max-height: 72px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--bleu);
   text-decoration: none;
 }
 
-header.site-header > a.brand > img {
-  display: block !important;
-  flex: 0 0 auto !important;
-  width: 220px !important;
-  min-width: 220px !important;
-  max-width: 220px !important;
-  height: 66px !important;
-  min-height: 66px !important;
-  max-height: 66px !important;
-  object-fit: contain !important;
-  object-position: left center !important;
-  margin: 0 !important;
-  padding: 0 !important;
+.site-header > .brand img {
+  width: 220px;
+  max-width: 25vw;
+  height: 66px;
+  object-fit: contain;
+  object-position: left center;
 }
-
-/* Navigation */
 
 .main-nav {
   display: flex;
-  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 1.7vw, 24px);
-  min-width: 0;
+  gap: clamp(12px, 1.7vw, 25px);
 }
 
 .main-nav a {
@@ -155,9 +109,7 @@ header.site-header > a.brand > img {
 }
 
 .main-nav a:hover,
-.main-nav a[aria-current="page"] {
-  color: var(--or);
-}
+.main-nav a[aria-current="page"] { color: var(--or); }
 
 .menu-toggle {
   display: none;
@@ -170,9 +122,7 @@ header.site-header > a.brand > img {
   cursor: pointer;
 }
 
-/* =====================================================
-   BOUTONS
-===================================================== */
+/* BOUTONS */
 
 .button {
   min-height: 48px;
@@ -205,7 +155,6 @@ header.site-header > a.brand > img {
   min-height: 42px;
   padding: 9px 16px;
   white-space: nowrap;
-  flex: 0 0 auto;
 }
 
 .button-outline {
@@ -218,9 +167,7 @@ header.site-header > a.brand > img {
   background: var(--bleu);
 }
 
-/* =====================================================
-   SECTIONS ET TITRES
-===================================================== */
+/* ÉLÉMENTS COMMUNS */
 
 .section-wrap {
   width: min(var(--largeur), calc(100% - 48px));
@@ -228,10 +175,7 @@ header.site-header > a.brand > img {
   margin-left: auto;
 }
 
-.section {
-  padding-top: 86px;
-  padding-bottom: 86px;
-}
+.section { padding-top: 86px; padding-bottom: 86px; }
 
 .section-heading {
   max-width: 760px;
@@ -263,9 +207,7 @@ header.site-header > a.brand > img {
   color: var(--secondaire);
 }
 
-/* =====================================================
-   SECTION PRINCIPALE
-===================================================== */
+/* ACCUEIL — HTML : .hero, .hero-content, .hero-art */
 
 .hero {
   width: min(var(--largeur), calc(100% - 48px));
@@ -279,9 +221,7 @@ header.site-header > a.brand > img {
   padding-bottom: 65px;
 }
 
-.hero-content {
-  min-width: 0;
-}
+.hero-content { min-width: 0; }
 
 .hero h1 {
   max-width: 620px;
@@ -330,8 +270,6 @@ header.site-header > a.brand > img {
   font-weight: 900;
 }
 
-/* Image principale */
-
 .hero-art {
   position: relative;
   min-width: 0;
@@ -343,18 +281,16 @@ header.site-header > a.brand > img {
 }
 
 .hero-photo img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   min-height: 390px;
+  position: absolute;
+  inset: 0;
   object-fit: cover;
   object-position: center;
 }
 
-/* =====================================================
-   BANDEAU TARIFAIRE
-===================================================== */
+/* BANDEAU TARIFAIRE */
 
 .price-ribbon {
   display: flex;
@@ -398,13 +334,9 @@ header.site-header > a.brand > img {
   font-size: 14px;
 }
 
-.price-ribbon b {
-  color: #F3C65C;
-}
+.price-ribbon b { color: #F3C65C; }
 
-/* =====================================================
-   CARTES DE SERVICES
-===================================================== */
+/* CARTES DE SERVICES */
 
 .service-grid {
   display: grid;
@@ -437,9 +369,7 @@ header.site-header > a.brand > img {
   font-size: 31px;
 }
 
-.service-card .eyebrow {
-  margin-bottom: 8px;
-}
+.service-card .eyebrow { margin-bottom: 8px; }
 
 .service-card h3 {
   margin-bottom: 12px;
@@ -459,9 +389,7 @@ header.site-header > a.brand > img {
   font-size: 14px;
 }
 
-.check-list li {
-  margin: 8px 0;
-}
+.check-list li { margin: 8px 0; }
 
 .starting-price {
   margin: 23px 0 20px;
@@ -475,9 +403,7 @@ header.site-header > a.brand > img {
   font-size: 32px;
 }
 
-/* =====================================================
-   BANDEAU URGENCE
-===================================================== */
+/* URGENCE */
 
 .urgent-band {
   padding: 38px 24px;
@@ -494,13 +420,9 @@ header.site-header > a.brand > img {
   margin: 0 auto;
 }
 
-.urgent-inner > div:first-child {
-  max-width: 780px;
-}
+.urgent-inner > div:first-child { max-width: 780px; }
 
-.urgent-band .eyebrow {
-  color: #F3C65C;
-}
+.urgent-band .eyebrow { color: #F3C65C; }
 
 .urgent-band h2 {
   margin: 0 0 10px;
@@ -523,13 +445,9 @@ header.site-header > a.brand > img {
   white-space: nowrap;
 }
 
-.urgent-price small {
-  font-size: 28px;
-}
+.urgent-price small { font-size: 28px; }
 
-/* =====================================================
-   ÉTAPES DE RÉSERVATION
-===================================================== */
+/* ÉTAPES DE RÉSERVATION */
 
 .steps {
   display: grid;
@@ -541,7 +459,7 @@ header.site-header > a.brand > img {
   padding: 27px 24px;
   border-top: 3px solid var(--or);
   background: white;
-  box-shadow: 0 8px 28px rgba(0, 41, 93, .07);
+  box-shadow: 0 8px 28px rgba(0,41,93,.07);
 }
 
 .step > span {
@@ -570,9 +488,7 @@ header.site-header > a.brand > img {
   margin-top: 35px;
 }
 
-/* =====================================================
-   À PROPOS
-===================================================== */
+/* À PROPOS */
 
 .about-section {
   display: grid;
@@ -583,9 +499,7 @@ header.site-header > a.brand > img {
   background: var(--ivoire);
 }
 
-.about-copy h2 {
-  max-width: 650px;
-}
+.about-copy h2 { max-width: 650px; }
 
 .about-copy p:not(.eyebrow) {
   color: #526174;
@@ -606,29 +520,17 @@ header.site-header > a.brand > img {
   place-items: center;
 }
 
-.portrait-placeholder {
+.portrait-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: min(100%, 360px);
-  min-height: 310px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 25px;
-  border: 1px dashed #B9C3CF;
+  height: 310px;
+  object-fit: cover;
+  object-position: center 35%;
   border-radius: 18px;
-  color: var(--bleu);
-  background: white;
-  text-align: center;
+  background: #fff;
   box-shadow: var(--ombre);
-}
-
-.portrait-placeholder span {
-  font-weight: 700;
-}
-
-.portrait-placeholder small {
-  color: var(--secondaire);
 }
 
 .portrait-accent {
@@ -638,19 +540,14 @@ header.site-header > a.brand > img {
   z-index: 0;
   width: 110px;
   height: 110px;
-  border: 13px solid rgba(220, 159, 1, .25);
+  border: 13px solid rgba(220,159,1,.25);
   border-radius: 50%;
   pointer-events: none;
 }
 
-/* =====================================================
-   QUESTIONS FRÉQUENTES
-===================================================== */
+/* FAQ */
 
-.faq-section {
-  padding-top: 86px;
-  padding-bottom: 86px;
-}
+.faq-section { padding-top: 86px; padding-bottom: 86px; }
 
 .faq-category {
   max-width: 900px;
@@ -679,9 +576,7 @@ header.site-header > a.brand > img {
   list-style: none;
 }
 
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
+.faq-list summary::-webkit-details-marker { display: none; }
 
 .faq-list summary::after {
   position: absolute;
@@ -693,9 +588,7 @@ header.site-header > a.brand > img {
   font-weight: 400;
 }
 
-.faq-list details[open] summary::after {
-  content: "−";
-}
+.faq-list details[open] summary::after { content: "−"; }
 
 .faq-list details > p,
 .faq-list details > ul {
@@ -726,13 +619,9 @@ header.site-header > a.brand > img {
   font-size: 25px;
 }
 
-.faq-contact p {
-  color: var(--secondaire);
-}
+.faq-contact p { color: var(--secondaire); }
 
-.center {
-  text-align: center;
-}
+.center { text-align: center; }
 
 .text-link {
   display: inline-block;
@@ -742,13 +631,9 @@ header.site-header > a.brand > img {
   text-decoration: none;
 }
 
-.text-link:hover {
-  color: var(--or);
-}
+.text-link:hover { color: var(--or); }
 
-/* =====================================================
-   PIED DE PAGE
-===================================================== */
+/* PIED DE PAGE */
 
 .site-footer {
   padding: 45px max(24px, calc((100% - var(--largeur)) / 2)) 20px;
@@ -765,7 +650,6 @@ header.site-header > a.brand > img {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 26px;
   font-weight: 700;
-  text-decoration: none;
 }
 
 .brand-mark {
@@ -800,104 +684,56 @@ header.site-header > a.brand > img {
   text-decoration: none;
 }
 
-.footer-links a:hover {
-  color: #F3C65C;
-}
+.footer-links a:hover { color: #F3C65C; }
 
 .site-footer > small {
   display: block;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, .16);
+  border-top: 1px solid rgba(255,255,255,.16);
   color: #AEBBCD;
   font-size: 11px;
   text-align: center;
 }
 
-/* =====================================================
-   TABLETTES
-===================================================== */
+/* RESPONSIVE — TABLETTES */
 
 @media (max-width: 1000px) {
-  header.site-header {
-    gap: 15px;
-    padding-right: 20px;
-    padding-left: 20px;
+  .site-header {
+    gap: 16px;
+    padding-right: 22px;
+    padding-left: 22px;
   }
 
-  header.site-header > a.brand {
-    flex-basis: 180px !important;
-    width: 180px !important;
-    min-width: 180px !important;
-    max-width: 180px !important;
+  .site-header > .brand img {
+    width: 185px;
+    height: 58px;
   }
 
-  header.site-header > a.brand > img {
-    width: 180px !important;
-    min-width: 180px !important;
-    max-width: 180px !important;
-    height: 58px !important;
-    min-height: 58px !important;
-    max-height: 58px !important;
-  }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 12px; }
 
-  .main-nav {
-    gap: 10px;
-  }
-
-  .main-nav a {
-    font-size: 11px;
-  }
-
-  .hero {
-    gap: 32px;
-  }
-
-  .about-section {
-    gap: 35px;
-  }
+  .hero { gap: 32px; }
+  .about-section { gap: 35px; }
 }
 
-/* =====================================================
-   TÉLÉPHONES
-===================================================== */
+/* RESPONSIVE — TÉLÉPHONES */
 
 @media (max-width: 760px) {
-  html {
-    scroll-padding-top: 80px;
-  }
+  html { scroll-padding-top: 85px; }
+  section[id] { scroll-margin-top: 85px; }
 
-  section[id] {
-    scroll-margin-top: 80px;
-  }
-
-  header.site-header {
-    height: 76px !important;
-    min-height: 76px !important;
-    max-height: 76px !important;
+  .site-header {
+    min-height: 76px;
     display: grid;
     grid-template-columns: 1fr auto auto;
-    gap: 10px;
-    padding: 8px 15px;
+    gap: 12px;
+    padding: 8px 16px;
   }
 
-  header.site-header > a.brand {
-    grid-column: 1;
-    grid-row: 1;
-    flex-basis: 155px !important;
-    width: 155px !important;
-    min-width: 155px !important;
-    max-width: 155px !important;
-    height: 58px !important;
-    max-height: 58px !important;
-  }
-
-  header.site-header > a.brand > img {
-    width: 155px !important;
-    min-width: 155px !important;
-    max-width: 155px !important;
-    height: 54px !important;
-    min-height: 54px !important;
-    max-height: 54px !important;
+  .site-header > .brand img {
+    width: 165px;
+    max-width: 43vw;
+    height: 54px;
   }
 
   .menu-toggle {
@@ -906,7 +742,7 @@ header.site-header > a.brand > img {
     grid-row: 1;
   }
 
-  header.site-header > .button {
+  .site-header > .button {
     grid-column: 3;
     grid-row: 1;
     min-height: 39px;
@@ -923,12 +759,9 @@ header.site-header > a.brand > img {
     gap: 0;
     width: 100%;
     padding: 5px 0 8px;
-    background: white;
   }
 
-  .main-nav.is-open {
-    display: flex;
-  }
+  .main-nav.is-open { display: flex; }
 
   .main-nav a {
     padding: 10px 5px;
@@ -937,14 +770,9 @@ header.site-header > a.brand > img {
   }
 
   .section-wrap,
-  .hero {
-    width: min(100% - 32px, 560px);
-  }
+  .hero { width: min(100% - 32px, 560px); }
 
-  .section {
-    padding-top: 62px;
-    padding-bottom: 62px;
-  }
+  .section { padding-top: 62px; padding-bottom: 62px; }
 
   .hero {
     grid-template-columns: 1fr;
@@ -953,18 +781,11 @@ header.site-header > a.brand > img {
     padding-bottom: 48px;
   }
 
-  .hero h1 {
-    font-size: clamp(39px, 10vw, 54px);
-  }
-
-  .hero-lead {
-    font-size: 16px;
-  }
+  .hero h1 { font-size: clamp(39px, 10vw, 54px); }
+  .hero-lead { font-size: 16px; }
 
   .hero-art,
-  .hero-photo img {
-    min-height: 280px;
-  }
+  .hero-photo img { min-height: 280px; }
 
   .price-ribbon {
     flex-direction: column;
@@ -972,18 +793,12 @@ header.site-header > a.brand > img {
     padding: 22px 18px;
   }
 
-  .price-ribbon p {
-    line-height: 1.8;
-  }
+  .price-ribbon p { line-height: 1.8; }
 
   .service-grid,
-  .steps {
-    grid-template-columns: 1fr;
-  }
+  .steps { grid-template-columns: 1fr; }
 
-  .service-card {
-    padding: 26px;
-  }
+  .service-card { padding: 26px; }
 
   .urgent-inner {
     align-items: flex-start;
@@ -991,21 +806,11 @@ header.site-header > a.brand > img {
     gap: 12px;
   }
 
-  .urgent-band h2 {
-    font-size: 28px;
-  }
+  .urgent-band h2 { font-size: 28px; }
+  .urgent-price { font-size: 42px; }
 
-  .urgent-price {
-    font-size: 42px;
-  }
-
-  .dual-cta {
-    flex-direction: column;
-  }
-
-  .dual-cta .button {
-    width: 100%;
-  }
+  .dual-cta { flex-direction: column; }
+  .dual-cta .button { width: 100%; }
 
   .about-section {
     grid-template-columns: 1fr;
@@ -1013,134 +818,45 @@ header.site-header > a.brand > img {
     padding: 62px 20px;
   }
 
-  .about-visual {
-    min-height: 280px;
-  }
+  .about-visual { min-height: 280px; }
+  .portrait-photo { height: 250px; }
 
-  .portrait-placeholder {
-    min-height: 250px;
-  }
+  .faq-section { padding-top: 62px; padding-bottom: 62px; }
+  .faq-category { margin: 30px auto; }
+  .faq-category h3 { font-size: 20px; }
+  .faq-list summary { font-size: 14px; }
 
-  .faq-section {
-    padding-top: 62px;
-    padding-bottom: 62px;
-  }
+  .faq-contact { padding: 25px 18px; }
 
-  .faq-category {
-    margin: 30px auto;
-  }
-
-  .faq-category h3 {
-    font-size: 20px;
-  }
-
-  .faq-list summary {
-    font-size: 14px;
-  }
-
-  .faq-contact {
-    padding: 25px 18px;
-  }
-
-  .site-footer {
-    padding: 38px 20px 18px;
-  }
-
-  .footer-links {
-    flex-direction: column;
-    gap: 10px;
-  }
+  .site-footer { padding: 38px 20px 18px; }
+  .footer-links { flex-direction: column; gap: 10px; }
 }
 
-/* =====================================================
-   PETITS TÉLÉPHONES
-===================================================== */
+/* PETITS TÉLÉPHONES */
 
 @media (max-width: 390px) {
-  header.site-header {
-    grid-template-columns: 1fr auto;
-  }
-
-  header.site-header > a.brand {
-    flex-basis: 135px !important;
-    width: 135px !important;
-    min-width: 135px !important;
-    max-width: 135px !important;
-  }
-
-  header.site-header > a.brand > img {
-    width: 135px !important;
-    min-width: 135px !important;
-    max-width: 135px !important;
-  }
-
-  .menu-toggle {
-    grid-column: 2;
-  }
-
-  header.site-header > .button {
+  .site-header { grid-template-columns: 1fr auto; }
+  .site-header > .brand img { width: 145px; }
+  .menu-toggle { grid-column: 2; }
+  .site-header > .button {
     grid-column: 1 / -1;
     grid-row: 2;
     width: 100%;
   }
-
-  .main-nav {
-    grid-row: 3;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-  }
-
-  .hero-actions .button {
-    width: 100%;
-  }
-
-  .trust-points {
-    flex-direction: column;
-    gap: 7px;
-  }
+  .main-nav { grid-row: 3; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .button { width: 100%; }
+  .trust-points { flex-direction: column; gap: 7px; }
 }
 
-/* =====================================================
-   ACCESSIBILITÉ
-===================================================== */
+/* ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-/* LOGO BLANC COMPLET — PIED DE PAGE */
-
-.site-footer .brand-footer {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 110px !important;
-  max-width: 110px !important;
-  height: 45px !important;
-  max-height: 45px !important;
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-
-.site-footer .brand-footer img {
-  display: block;
-  width: 110px !important;
-  max-width: 110px !important;
-  height: 45px !important;
-  max-height: 45px !important;
-  object-fit: contain;
-  object-position: left center;
 }
