@@ -176,6 +176,121 @@
         font-size: 0.78em;
       }
     }
+
+
+    /* Calendriers de disponibilités Kemélo */
+    .availability-calendar {
+      margin-top: 24px;
+      padding: 20px;
+      background: #F7F6F2;
+      border: 1px solid rgba(0, 41, 93, .13);
+      border-radius: 14px;
+      color: #243247;
+    }
+    .availability-calendar h4 {
+      margin: 0 0 5px;
+      color: #00295D;
+      font-size: 1.05rem;
+    }
+    .availability-intro, .availability-status {
+      margin: 0 0 14px;
+      color: #596579;
+      font-size: .88rem;
+      line-height: 1.45;
+    }
+    .availability-month {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: #00295D;
+      font-weight: 800;
+      text-transform: capitalize;
+    }
+    .availability-month button {
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(0, 41, 93, .2);
+      border-radius: 8px;
+      background: #fff;
+      color: #00295D;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .availability-month button:disabled { opacity: .35; cursor: not-allowed; }
+    .availability-weekdays, .availability-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .availability-weekdays span {
+      padding: 5px 0;
+      text-align: center;
+      color: #687383;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .availability-day {
+      min-width: 0;
+      min-height: 37px;
+      padding: 5px 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: #9aa2ad;
+      font: inherit;
+      font-size: .85rem;
+    }
+    .availability-day.has-slots {
+      border-color: rgba(0, 41, 93, .15);
+      background: #fff;
+      color: #00295D;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .availability-day.has-slots::after {
+      content: "";
+      display: block;
+      width: 5px;
+      height: 5px;
+      margin: 2px auto 0;
+      border-radius: 50%;
+      background: #D8A10A;
+    }
+    .availability-day.selected {
+      background: #00295D;
+      color: #fff;
+      border-color: #00295D;
+    }
+    .availability-day.selected::after { background: #F2C65D; }
+    .availability-day:disabled { cursor: default; }
+    .availability-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    .availability-time {
+      padding: 8px 11px;
+      border: 1px solid rgba(0, 41, 93, .2);
+      border-radius: 8px;
+      background: #fff;
+      color: #00295D;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+    .availability-empty {
+      margin: 14px 0 0;
+      color: #687383;
+      font-size: .86rem;
+    }
+    .availability-error { color: #9b2c2c; }
+    @media (max-width: 680px) {
+      .availability-calendar { padding: 16px 12px; }
+      .availability-day { min-height: 34px; }
+    }
+
   </style>
 
 </head>
@@ -313,8 +428,18 @@
         </p>
 
         <a class="button" href="https://form.jotform.com/263444137276258" target="_blank" rel="noopener">
-          Commencer ma demande →
+          Planifier une visioconférence →
         </a>
+
+        <div class="availability-calendar" data-availability="visio" aria-label="Disponibilités en visioconférence">
+          <h4>Disponibilités en visioconférence</h4>
+          <p class="availability-intro">Choisissez une journée pour voir les heures proposées.</p>
+          <div class="availability-status" aria-live="polite">Chargement des disponibilités…</div>
+          <div class="availability-month"><button type="button" class="month-prev" aria-label="Mois précédent">‹</button><span class="month-label"></span><button type="button" class="month-next" aria-label="Mois suivant">›</button></div>
+          <div class="availability-weekdays" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
+          <div class="availability-days"></div>
+          <div class="availability-times" aria-live="polite"></div>
+        </div>
 
       </article>
 
@@ -343,8 +468,18 @@
         </p>
 
         <a class="button" href="https://form.jotform.com/263495703248262" target="_blank" rel="noopener">
-          Demander un service mobile →
+          Planifier une visite →
         </a>
+
+        <div class="availability-calendar" data-availability="mobile" aria-label="Disponibilités pour le service mobile">
+          <h4>Disponibilités pour une visite</h4>
+          <p class="availability-intro">Choisissez une journée pour voir les heures proposées.</p>
+          <div class="availability-status" aria-live="polite">Chargement des disponibilités…</div>
+          <div class="availability-month"><button type="button" class="month-prev" aria-label="Mois précédent">‹</button><span class="month-label"></span><button type="button" class="month-next" aria-label="Mois suivant">›</button></div>
+          <div class="availability-weekdays" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
+          <div class="availability-days"></div>
+          <div class="availability-times" aria-live="polite"></div>
+        </div>
 
       </article>
 
@@ -1166,6 +1301,149 @@
   </small>
 
 </footer>
+
+
+<script>
+(() => {
+  const API_URL = 'https://kemelo-disponibilites.jean-klaflamme.workers.dev/';
+  const TIME_ZONE = 'America/Toronto';
+  const todayKey = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date());
+  const monthFormatter = new Intl.DateTimeFormat('fr-CA', { month: 'long', year: 'numeric', timeZone: TIME_ZONE });
+  const dateFormatter = new Intl.DateTimeFormat('fr-CA', {
+    weekday: 'long', day: 'numeric', month: 'long', timeZone: TIME_ZONE
+  });
+  const timeFormatter = new Intl.DateTimeFormat('fr-CA', {
+    hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TIME_ZONE
+  });
+  const parseKey = key => {
+    const [y, m, d] = key.split('-').map(Number);
+    return new Date(y, m - 1, d, 12);
+  };
+  const keyOf = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  const addDays = (date, days) => { const copy = new Date(date); copy.setDate(copy.getDate()+days); return copy; };
+  const monthStart = date => new Date(date.getFullYear(), date.getMonth(), 1, 12);
+  const monthEnd = date => new Date(date.getFullYear(), date.getMonth()+1, 0, 12);
+
+  document.querySelectorAll('[data-availability]').forEach(calendar => {
+    const service = calendar.dataset.availability;
+    let shownMonth = monthStart(parseKey(todayKey));
+    let slotsByDate = {};
+    let selectedDate = null;
+    let loadingMonth = '';
+    const status = calendar.querySelector('.availability-status');
+    const monthLabel = calendar.querySelector('.month-label');
+    const daysContainer = calendar.querySelector('.availability-days');
+    const timesContainer = calendar.querySelector('.availability-times');
+    const prevButton = calendar.querySelector('.month-prev');
+    const nextButton = calendar.querySelector('.month-next');
+
+    function renderTimes() {
+      timesContainer.replaceChildren();
+      if (!selectedDate) return;
+      const slots = slotsByDate[selectedDate] || [];
+      if (!slots.length) {
+        const empty = document.createElement('p');
+        empty.className = 'availability-empty';
+        empty.textContent = 'Aucune heure disponible pour cette journée.';
+        timesContainer.append(empty);
+        return;
+      }
+      slots.forEach(slot => {
+        const time = document.createElement('span');
+        time.className = 'availability-time';
+        time.textContent = timeFormatter.format(new Date(slot.start));
+        timesContainer.append(time);
+      });
+    }
+
+    function renderCalendar() {
+      monthLabel.textContent = monthFormatter.format(shownMonth);
+      const first = monthStart(shownMonth);
+      const last = monthEnd(shownMonth);
+      const offset = (first.getDay() + 6) % 7;
+      const count = last.getDate();
+      daysContainer.replaceChildren();
+      for (let i = 0; i < offset; i++) {
+        const blank = document.createElement('span');
+        blank.setAttribute('aria-hidden', 'true');
+        daysContainer.append(blank);
+      }
+      for (let day = 1; day <= count; day++) {
+        const date = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), day, 12);
+        const key = keyOf(date);
+        const slots = slotsByDate[key] || [];
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'availability-day';
+        button.textContent = day;
+        button.disabled = key < todayKey || slots.length === 0;
+        if (slots.length) button.classList.add('has-slots');
+        if (key === selectedDate) button.classList.add('selected');
+        if (slots.length) {
+          button.setAttribute('aria-label', `${dateFormatter.format(date)}, ${slots.length} plages disponibles`);
+          button.addEventListener('click', () => {
+            selectedDate = key;
+            renderCalendar();
+            renderTimes();
+          });
+        }
+        daysContainer.append(button);
+      }
+      prevButton.disabled = keyOf(monthStart(shownMonth)) <= keyOf(monthStart(parseKey(todayKey)));
+    }
+
+    async function loadMonth() {
+      const first = monthStart(shownMonth);
+      const last = monthEnd(shownMonth);
+      const start = keyOf(first);
+      const end = keyOf(last);
+      const cacheKey = `${start}_${end}`;
+      if (loadingMonth === cacheKey) return;
+      loadingMonth = cacheKey;
+      status.classList.remove('availability-error');
+      status.textContent = 'Chargement des disponibilités…';
+      timesContainer.replaceChildren();
+      selectedDate = null;
+      try {
+        const url = new URL(API_URL);
+        url.searchParams.set('service', service);
+        url.searchParams.set('start', start);
+        url.searchParams.set('end', end);
+        const response = await fetch(url.toString(), { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json();
+        if (!result.success || !result.availability) throw new Error('Réponse de disponibilité invalide');
+        slotsByDate = result.availability;
+        const availableDays = Object.keys(slotsByDate).filter(date => (slotsByDate[date] || []).length && date >= todayKey);
+        status.textContent = availableDays.length
+          ? 'Les journées avec un point doré offrent des heures disponibles.'
+          : 'Aucune disponibilité affichée pour ce mois.';
+        renderCalendar();
+      } catch (error) {
+        status.textContent = 'Impossible de charger les disponibilités pour le moment. Veuillez utiliser le bouton de réservation.';
+        status.classList.add('availability-error');
+        slotsByDate = {};
+        renderCalendar();
+      } finally {
+        loadingMonth = '';
+      }
+    }
+
+    prevButton.addEventListener('click', () => {
+      if (prevButton.disabled) return;
+      shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth()-1, 1, 12);
+      loadMonth();
+    });
+    nextButton.addEventListener('click', () => {
+      shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth()+1, 1, 12);
+      loadMonth();
+    });
+    loadMonth();
+  });
+})();
+</script>
 
 </body>
 </html>
