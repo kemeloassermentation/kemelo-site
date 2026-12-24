@@ -12,6 +12,92 @@
   <title>Commissaire à l'assermentation à Québec | Kemélo</title>
 
   <link rel="canonical" href="https://kemelo.ca/">
+
+  <!-- Métadonnées de partage social (sans effet sur le design du site) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Kemélo">
+  <meta property="og:title" content="Commissaire à l'assermentation à Québec | Kemélo">
+  <meta property="og:description" content="Kemélo offre un service d'assermentation en ligne par visioconférence et un service mobile à Québec et Lévis. Réservez facilement.">
+  <meta property="og:url" content="https://kemelo.ca/">
+  <meta property="og:image" content="https://kemelo.ca/assets/hero-assermentation.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Commissaire à l'assermentation à Québec | Kemélo">
+  <meta name="twitter:description" content="Service d'assermentation en ligne par visioconférence et service mobile à Québec et Lévis.">
+  <meta name="twitter:image" content="https://kemelo.ca/assets/hero-assermentation.png">
+
+  <!-- Données structurées : identification de l'entreprise et de ses services -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kemelo.ca/#organization",
+        "name": "Kemélo",
+        "url": "https://kemelo.ca/",
+        "logo": "https://kemelo.ca/assets/kemelo-logo.png",
+        "email": "info@kemelo.ca",
+        "telephone": "+1-418-549-2929",
+        "description": "Services d'assermentation par visioconférence et service mobile dans la région de Québec et de Lévis.",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Québec",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Québec"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Lévis",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Québec"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Québec"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://kemelo.ca/#assermentation-en-ligne",
+        "name": "Assermentation en ligne par visioconférence",
+        "serviceType": "Assermentation à distance",
+        "provider": {
+          "@id": "https://kemelo.ca/#organization"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Québec"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://kemelo.ca/#service-mobile",
+        "name": "Service mobile d'assermentation",
+        "serviceType": "Assermentation avec déplacement",
+        "provider": {
+          "@id": "https://kemelo.ca/#organization"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Québec"
+          },
+          {
+            "@type": "City",
+            "name": "Lévis"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/script.js"></script>
 
