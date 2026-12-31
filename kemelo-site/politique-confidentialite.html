@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr-CA">
 <head>
@@ -39,16 +40,37 @@
       box-shadow: 0 0 0 28px rgba(220,159,1,.06), 0 0 0 58px rgba(220,159,1,.04);
       pointer-events: none;
     }
-    .privacy-hero-inner { position: relative; z-index: 1; max-width: 850px; margin: 0 auto; }
-    .privacy-hero .eyebrow { color: #F2C75E; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .privacy-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .privacy-hero .eyebrow {
+      color: #F2C75E;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
     .privacy-hero h1 {
       margin: 14px auto 18px;
       color: #fff;
       font-size: clamp(2.1rem, 5vw, 3.55rem);
       line-height: 1.08;
     }
-    .privacy-hero p:not(.eyebrow) { margin: 0 auto; color: rgba(255,255,255,.84); font-size: 1.02rem; line-height: 1.7; }
-    .privacy-wrap { position: relative; z-index: 2; max-width: 940px; margin: -30px auto 0; padding: 0 22px; }
+    .privacy-hero p:not(.eyebrow) {
+      margin: 0 auto;
+      color: rgba(255,255,255,.84);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    .privacy-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 940px;
+      margin: -30px auto 0;
+      padding: 0 22px;
+    }
     .privacy-updated {
       display: flex;
       align-items: center;
@@ -73,9 +95,18 @@
       background: #fbf4df;
       font-size: 1.2rem;
     }
-    .privacy-updated strong { display: block; margin-bottom: 2px; color: var(--privacy-navy); }
-    .privacy-updated span { line-height: 1.5; }
-    .privacy-sections { display: grid; gap: 16px; }
+    .privacy-updated strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--privacy-navy);
+    }
+    .privacy-updated span {
+      line-height: 1.5;
+    }
+    .privacy-sections {
+      display: grid;
+      gap: 16px;
+    }
     .privacy-card {
       padding: clamp(23px, 4vw, 32px);
       background: #fff;
@@ -83,7 +114,12 @@
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,25,60,.05);
     }
-    .privacy-card-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .privacy-card-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
     .privacy-number {
       flex: 0 0 40px;
       display: grid;
@@ -96,19 +132,46 @@
       border-radius: 11px;
       font-weight: 800;
     }
-    .privacy-card h2 { margin: 0; color: var(--privacy-navy); font-size: clamp(1.2rem, 2.6vw, 1.48rem); line-height: 1.25; }
-    .privacy-card p, .privacy-card li { color: #5f6b7a; line-height: 1.75; }
-    .privacy-card p { margin: 0 0 12px; }
-    .privacy-card p:last-child { margin-bottom: 0; }
-    .privacy-card ul { margin: 8px 0 14px; padding-left: 1.35rem; }
-    .privacy-card li { padding-left: 4px; margin: 5px 0; }
-    .privacy-card a { color: var(--privacy-navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--privacy-gold); text-underline-offset: 3px; }
+    .privacy-card h2 {
+      margin: 0;
+      color: var(--privacy-navy);
+      font-size: clamp(1.2rem, 2.6vw, 1.48rem);
+      line-height: 1.25;
+    }
+    .privacy-card p,
+    .privacy-card li {
+      color: #5f6b7a;
+      line-height: 1.75;
+    }
+    .privacy-card p {
+      margin: 0 0 12px;
+    }
+    .privacy-card p:last-child {
+      margin-bottom: 0;
+    }
+    .privacy-card ul {
+      margin: 8px 0 14px;
+      padding-left: 1.35rem;
+    }
+    .privacy-card li {
+      padding-left: 4px;
+      margin: 5px 0;
+    }
+    .privacy-card a {
+      color: var(--privacy-navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--privacy-gold);
+      text-underline-offset: 3px;
+    }
     .privacy-contact {
       padding: 17px 19px;
       background: #f4f6f9;
       border-radius: 11px;
     }
-    .privacy-contact strong { color: var(--privacy-navy); }
+    .privacy-contact strong {
+      color: var(--privacy-navy);
+    }
     .privacy-page .site-footer .brand-logo {
       display: block;
       width: 180px;
@@ -118,9 +181,19 @@
       object-position: left center;
     }
     @media (max-width: 600px) {
-      .privacy-updated { align-items: flex-start; padding: 18px; }
-      .privacy-card-heading { align-items: flex-start; gap: 11px; }
-      .privacy-number { flex-basis: 36px; width: 36px; height: 36px; }
+      .privacy-updated {
+        align-items: flex-start;
+        padding: 18px;
+      }
+      .privacy-card-heading {
+        align-items: flex-start;
+        gap: 11px;
+      }
+      .privacy-number {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+      }
     }
   </style>
 </head>
@@ -152,80 +225,164 @@
   <div class="privacy-wrap">
     <div class="privacy-updated">
       <div class="privacy-updated-icon" aria-hidden="true">盾</div>
-      <span><strong>Dernière mise à jour</strong>25 octobre 2026</span>
+      <span>
+        <strong>Dernière mise à jour</strong>
+        31 décembre 2026
+      </span>
     </div>
 
     <div class="privacy-sections">
+
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">01</span><h2>Notre engagement</h2></div>
-        <p>Kemélo accorde une grande importance à la protection des renseignements personnels de ses clients. La présente politique explique comment les renseignements sont recueillis, utilisés, conservés et protégés dans le cadre de nos services d’assermentation.</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">01</span>
+          <h2>Notre engagement</h2>
+        </div>
+        <p>
+          Kemélo accorde une grande importance à la protection des renseignements personnels de ses clients. La présente politique explique comment les renseignements sont recueillis, utilisés, conservés et protégés dans le cadre de nos services d’assermentation.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">02</span><h2>Renseignements recueillis</h2></div>
-        <p>Selon les services demandés, Kemélo peut recueillir les renseignements nécessaires au traitement des demandes et à la prestation des services, notamment :</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">02</span>
+          <h2>Renseignements recueillis</h2>
+        </div>
+        <p>
+          Selon les services demandés, Kemélo peut recueillir les renseignements nécessaires au traitement des demandes et à la prestation des services, notamment :
+        </p>
         <ul>
           <li>Le nom et les coordonnées du client;</li>
           <li>Les renseignements nécessaires à la prise de rendez-vous et à la facturation;</li>
           <li>Les renseignements figurant sur les documents soumis à l’assermentation;</li>
           <li>Les pièces d’identité et les renseignements nécessaires à la vérification de l’identité, lorsque requis;</li>
-          <li>Les communications échangées avec Kemélo.</li>
+          <li>Les communications échangées avec Kemélo, notamment par courriel;</li>
+          <li>Les documents transmis ou reçus dans le cadre de la prestation des services.</li>
         </ul>
-        <p>Kemélo limite la collecte aux renseignements nécessaires aux fins poursuivies.</p>
+        <p>
+          Kemélo limite la collecte aux renseignements nécessaires aux fins poursuivies.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">03</span><h2>Utilisation des renseignements</h2></div>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">03</span>
+          <h2>Utilisation des renseignements</h2>
+        </div>
         <p>Les renseignements recueillis servent notamment à :</p>
         <ul>
           <li>Organiser et confirmer les rendez-vous;</li>
           <li>Fournir les services d’assermentation;</li>
-          <li>Communiquer avec les clients;</li>
+          <li>Communiquer avec les clients et assurer le suivi des demandes;</li>
+          <li>Recevoir, examiner et préparer les documents nécessaires aux rendez-vous;</li>
+          <li>Transmettre les documents numérisés ou les copies demandées par le client, lorsque nécessaire;</li>
           <li>Préparer les factures et assurer le suivi administratif;</li>
-          <li>Respecter les obligations légales applicables;</li>
-          <li>Conserver temporairement ou archiver les documents lorsque le client choisit un forfait correspondant.</li>
+          <li>Respecter les obligations légales applicables.</li>
         </ul>
-        <p>Les renseignements ne sont pas utilisés à d’autres fins incompatibles avec celles pour lesquelles ils ont été recueillis, sauf lorsque la loi le permet.</p>
+        <p>
+          Les renseignements ne sont pas utilisés à d’autres fins incompatibles avec celles pour lesquelles ils ont été recueillis, sauf lorsque la loi le permet.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">04</span><h2>Conservation des documents</h2></div>
-        <p>La durée de conservation dépend de la nature des renseignements, du service choisi et des obligations légales applicables.</p>
-        <p>Lorsque le client choisit un forfait numérique, les modalités de conservation et de suppression applicables à ce forfait lui sont communiquées. Certains renseignements peuvent devoir être conservés plus longtemps lorsque la loi l’exige ou le permet.</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">04</span>
+          <h2>Conservation des renseignements et des documents</h2>
+        </div>
+        <p>
+          Kemélo conserve les renseignements personnels et les documents reçus uniquement pendant la période nécessaire à la réalisation des fins pour lesquelles ils ont été recueillis, sous réserve des obligations légales et administratives applicables.
+        </p>
+        <p>
+          La durée de conservation peut varier selon la nature des renseignements, le service rendu et les obligations légales applicables.
+        </p>
+        <p>
+          Lorsque les renseignements ne sont plus nécessaires et qu'aucune obligation légale ne justifie leur conservation, ils sont détruits ou anonymisés de manière appropriée.
+        </p>
+        <p>
+          Les documents transmis par les clients et les documents produits dans le cadre des services peuvent être conservés lorsque cela est nécessaire au suivi administratif, à la tenue des dossiers ou au respect des obligations applicables.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">05</span><h2>Transmission et protection des renseignements</h2></div>
-        <p>Kemélo applique des mesures de protection adaptées à la nature des renseignements détenus afin de limiter les risques d’accès non autorisé, de perte, d’utilisation ou de communication inappropriée.</p>
-        <p>Certains renseignements peuvent être traités au moyen de fournisseurs de services technologiques nécessaires au fonctionnement de l’entreprise. L’accès à ces renseignements doit être limité à ce qui est nécessaire pour fournir les services concernés.</p>
-        <p>Lorsque cela est applicable, Kemélo informe les personnes concernées des communications à des tiers et des transferts de renseignements à l’extérieur du Québec.</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">05</span>
+          <h2>Transmission et protection des renseignements</h2>
+        </div>
+        <p>
+          Kemélo applique des mesures de protection adaptées à la nature des renseignements détenus afin de limiter les risques d’accès non autorisé, de perte, d’utilisation ou de communication inappropriée.
+        </p>
+        <p>
+          Les communications avec les clients sont principalement effectuées par courriel au moyen de Microsoft Outlook. Lorsque nécessaire, les documents numérisés ou les copies de documents sont transmis en pièces jointes à l’adresse courriel fournie par le client.
+        </p>
+        <p>
+          Le courriel ordinaire ne constitue pas nécessairement un moyen de transmission entièrement sécurisé. Malgré les mesures de protection mises en place par les fournisseurs de services, une transmission par courriel peut comporter certains risques, notamment en cas d’accès non autorisé à une boîte de messagerie ou à un appareil.
+        </p>
+        <p>
+          Le client est invité à s’assurer que l’adresse courriel communiquée à Kemélo est exacte et qu’il est en mesure d’y accéder de façon sécuritaire.
+        </p>
+        <p>
+          Certains renseignements peuvent être traités au moyen de fournisseurs de services technologiques nécessaires au fonctionnement de l’entreprise, notamment pour la gestion des rendez-vous, des formulaires, des communications, de la facturation et des paiements. L’accès à ces renseignements doit être limité à ce qui est nécessaire pour fournir les services concernés.
+        </p>
+        <p>
+          Lorsque cela est applicable, Kemélo prend les mesures nécessaires concernant les communications de renseignements à des tiers et les transferts de renseignements à l’extérieur du Québec, conformément aux exigences légales applicables.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">06</span><h2>Témoins de navigation et technologies</h2></div>
-        <p>Le site Web peut utiliser des fonctionnalités ou des services fournis par des tiers. Ces services peuvent traiter certaines données techniques liées à la navigation, selon leur configuration.</p>
-        <p>Les pratiques applicables aux témoins de navigation et aux outils d’analyse doivent être précisées selon les technologies effectivement utilisées sur le site.</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">06</span>
+          <h2>Témoins de navigation et technologies</h2>
+        </div>
+        <p>
+          Le site Web peut utiliser des fonctionnalités ou des services fournis par des tiers. Ces services peuvent traiter certaines données techniques liées à la navigation, selon leur configuration.
+        </p>
+        <p>
+          Les pratiques applicables aux témoins de navigation et aux outils d’analyse doivent être précisées selon les technologies effectivement utilisées sur le site.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">07</span><h2>Vos droits</h2></div>
-        <p>Sous réserve des conditions et exceptions prévues par la loi, vous pouvez demander l’accès aux renseignements personnels que Kemélo détient à votre sujet ou demander leur rectification. Vous pouvez également poser des questions sur leur utilisation, leur conservation ou leur protection.</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">07</span>
+          <h2>Vos droits</h2>
+        </div>
+        <p>
+          Sous réserve des conditions et exceptions prévues par la loi, vous pouvez demander l’accès aux renseignements personnels que Kemélo détient à votre sujet ou demander leur rectification.
+        </p>
+        <p>
+          Vous pouvez également poser des questions sur la collecte, l’utilisation, la communication, la conservation ou la protection de vos renseignements personnels.
+        </p>
+        <p>
+          Pour exercer vos droits ou présenter une demande, veuillez communiquer avec le responsable de la protection des renseignements personnels aux coordonnées indiquées ci-dessous.
+        </p>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">08</span><h2>Responsable de la protection des renseignements personnels</h2></div>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">08</span>
+          <h2>Responsable de la protection des renseignements personnels</h2>
+        </div>
         <div class="privacy-contact">
           <strong>Jean K Laflamme</strong><br>
           Responsable de la protection des renseignements personnels<br>
-          Courriel : <a href="mailto:jean.klaflamme@kemelo.ca">jean.klaflamme@kemelo.ca</a>
+          Courriel :
+          <a href="mailto:jean.klaflamme@kemelo.ca">jean.klaflamme@kemelo.ca</a>
         </div>
       </section>
 
       <section class="privacy-card">
-        <div class="privacy-card-heading"><span class="privacy-number">09</span><h2>Modifications de la politique</h2></div>
-        <p>Kemélo peut modifier cette politique afin de refléter l’évolution de ses pratiques ou des exigences légales. La version à jour sera publiée sur son site Web.</p>
-        <p>Pour toute question concernant cette politique, veuillez communiquer avec Kemélo aux coordonnées indiquées ci-dessus.</p>
+        <div class="privacy-card-heading">
+          <span class="privacy-number">09</span>
+          <h2>Modifications de la politique</h2>
+        </div>
+        <p>
+          Kemélo peut modifier cette politique afin de refléter l’évolution de ses pratiques ou des exigences légales. La version à jour sera publiée sur son site Web.
+        </p>
+        <p>
+          Pour toute question concernant cette politique, veuillez communiquer avec Kemélo aux coordonnées indiquées ci-dessus.
+        </p>
       </section>
+
     </div>
   </div>
 </main>
